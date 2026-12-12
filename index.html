@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CADASTRO DE PESSOAL</title>
+<style>
+:root{--bg:#f3f5f8;--cd:#fff;--tx:#1b2430;--mu:#68737f;--bd:#d8dee5;--pr:#1f4e79;--pt:#fff;--ok:#1e8449;--wn:#b9770e;--er:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--cd:#19212b;--tx:#e6ebf0;--mu:#93a0ad;--bd:#2c3744;--pr:#5b9bd5;--pt:#0b1320;--ok:#4fc07a;--wn:#e0a23c;--er:#ec7063}}
+:root[data-theme="dark"]{--bg:#10161d;--cd:#19212b;--tx:#e6ebf0;--mu:#93a0ad;--bd:#2c3744;--pr:#5b9bd5;--pt:#0b1320;--ok:#4fc07a;--wn:#e0a23c;--er:#ec7063}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--pr);color:var(--pt)}
+header b{font-size:16px}header button{background:transparent;color:var(--pt);border-color:var(--pt)}
+nav{display:flex;gap:4px;padding:8px 12px 0;overflow-x:auto;border-bottom:1px solid var(--bd);background:var(--cd)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;white-space:nowrap;color:var(--mu)}
+nav button.on{border-color:var(--pr);color:var(--pr);font-weight:600}
+main{padding:16px;max-width:1100px;margin:auto}h2{margin:0 0 12px;font-size:18px}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+button{padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);cursor:pointer}
+button.pr{background:var(--pr);color:var(--pt);border-color:var(--pr)}button.dg{color:var(--er)}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--cd)}
+label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mu)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.w{grid-column:1/-1}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase}
+td input,td select{padding:4px 6px;min-width:90px}.bt{display:flex;gap:4px;flex-wrap:wrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid currentColor}.ok{color:var(--ok)}.wn{color:var(--wn)}.er{color:var(--er)}
+.c{text-align:center;color:var(--mu);padding:40px}.mu{color:var(--mu)}
+.bar{display:grid;grid-template-columns:130px 1fr 36px;gap:8px;align-items:center;margin:4px 0}.bar i{display:block;height:12px;background:var(--pr);border-radius:6px}
+.kp{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kp div{flex:1;min-width:110px;background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px}.kp b{display:block;font-size:22px}
+.lg{max-width:360px;margin:12vh auto;padding:0 16px}.lg h1{font-size:20px;text-align:center}.lg form{display:grid;gap:12px}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.md{background:var(--cd);color:var(--tx);border-radius:12px;padding:18px;max-width:560px;width:100%;max-height:85vh;overflow:auto}
+.md dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:0}.md dt{color:var(--mu)}.md dd{margin:0;word-break:break-word}
+
+.qt th,.qt td{text-align:center}.qt td:first-child{font-weight:700}.qt th{background:var(--bg);color:var(--tx)}.qt .tot td{font-weight:700;background:var(--bg)}
+
+.gm{font-size:11px}.gm th,.gm td{padding:2px 5px;border:1px solid var(--bd);white-space:nowrap}.gm th{text-align:center;color:var(--mu)}.gm td.gd{min-width:22px;padding:0}.gm td.gb{text-align:center;color:#111;font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:0}.vb td{padding:2px;border:0;text-align:center;font-size:11px;min-width:26px;color:var(--tx)}.vb tr:nth-child(3) td,.vb tr:nth-child(4) td{border-top:1px solid var(--bd)}
+.lgd{display:inline-block;padding:2px 10px;margin:2px 6px 2px 0;border-radius:4px;color:#111;font-size:12px}
+
+.sp{--bg:#F1F5F8;--card:#fff;--ink:#17252F;--mut:#5E7180;--line:#D8E1E8;--ok:#1F8A70;--open:#C98A1B;--late:#B5473A;--soon:#F5C518;--acc:#24506B;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;margin:-16px;padding:20px 16px 40px;border-radius:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sp{--bg:#101A21;--card:#182631;--ink:#E6EEF3;--mut:#93A6B3;--line:#2A3B48;--ok:#3FB795;--open:#E0A93F;--late:#E0705F;--soon:#D9B02A;--acc:#6FA5C6}}
+:root[data-theme="dark"] .sp{--bg:#101A21;--card:#182631;--ink:#E6EEF3;--mut:#93A6B3;--line:#2A3B48;--ok:#3FB795;--open:#E0A93F;--late:#E0705F;--soon:#D9B02A;--acc:#6FA5C6}
+.sp h1{font-size:1.5rem;margin:0 0 4px}.sp h2{font-size:1rem;margin:0 0 12px}
+.sp .sub{color:var(--mut);margin:0 0 20px}
+.sp .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.sp .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0}
+.sp .kpi b{display:block;font-size:1.9rem;line-height:1.1}.sp .kpi span{color:var(--mut);font-size:.85rem}
+.sp .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-bottom:16px}
+@media(max-width:700px){.sp .grid{grid-template-columns:1fr}}
+.sp .donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sp .ring{width:130px;height:130px;border-radius:50%;position:relative;flex:none}
+.sp .ring:after{content:attr(data-pct);position:absolute;inset:22px;background:var(--card);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
+.sp .leg div{display:flex;align-items:center;gap:8px;font-size:.9rem;margin:3px 0}
+.sp .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.sp .bar{display:grid;grid-template-columns:110px 1fr 28px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+.sp .track{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}
+.sp .bar em{font-style:normal;color:var(--mut);text-align:right}
+.sp .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sp input,.sp select,.sp button,.sp textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:auto}
+.sp button{cursor:pointer}.sp button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.sp :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sp .add{display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sp .add.on{display:flex}
+.sp .wrap{overflow-x:auto}
+.sp table{width:100%;border-collapse:collapse;min-width:980px}
+.sp th,.sp td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:.88rem;vertical-align:top}
+.sp th{color:var(--mut);font-weight:600;text-transform:none}
+.sp td input,.sp td select{width:100%;padding:5px 7px;font-size:.88rem}
+.sp td textarea{width:100%;min-height:36px;resize:vertical;font-size:.85rem}
+.sp .late input[type=date]{border-color:var(--late);color:var(--late);font-weight:600}
+.sp .soon input[type=date]{border-color:var(--soon);background:color-mix(in srgb,var(--soon) 25%,var(--card));font-weight:600}
+.sp .tag{font-size:.72rem;color:var(--mut);border:0;padding:0;display:inline;border-radius:0}
+.sp label{display:inline;font-size:.72rem;color:var(--mut)}
+.sp .x{border:0;background:none;color:var(--mut);padding:2px 8px}
+.sp .empty{color:var(--mut);padding:18px 0;text-align:center}
+.sp button:disabled,.sp input:disabled,.sp select:disabled,.sp textarea:disabled{opacity:.6;cursor:not-allowed}
+
+.cl{--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#5b6785;--bd:#d9dfeb;--ac:#1d4e89;--ac2:#e8f0fb;--ok:#0b7a4b;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:-16px;padding:18px 14px 40px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cl{--bg:#0f1624;--card:#18223a;--tx:#e8edf8;--mut:#9aa7c7;--bd:#2c3a5c;--ac:#6ea8ff;--ac2:#1e2e52;--ok:#4cd39b}}
+:root[data-theme="dark"] .cl{--bg:#0f1624;--card:#18223a;--tx:#e8edf8;--mut:#9aa7c7;--bd:#2c3a5c;--ac:#6ea8ff;--ac2:#1e2e52;--ok:#4cd39b}
+.cl h1{font-size:1.35rem;margin:0 0 2px}.cl .clsub{color:var(--mut);margin:0 0 16px;font-size:.9rem}
+.cl .clkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.cl .clk{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.cl .clk small{color:var(--mut);display:block;font-size:.75rem}.cl .clk b{font-size:1.2rem}.cl .clk.cg{background:var(--ac);color:#fff;border:0}.cl .clk.cg small{color:#dbe7fb}
+.cl .cltabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cl .cltabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.cl .cltabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cl .clp{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.cl .clrule{background:var(--ac2);border-radius:8px;padding:10px 12px;font-size:.85rem;margin-bottom:12px}.cl .clrule ul{margin:4px 0 0 18px;padding:0}
+.cl .clsc{overflow-x:auto}.cl table{border-collapse:collapse;width:100%;min-width:980px}
+.cl th{text-align:left;font-size:.75rem;color:var(--mut);padding:6px;border-bottom:1px solid var(--bd);text-transform:none}.cl td{padding:6px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.cl input,.cl select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px;width:100%}
+.cl .clo{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;color:var(--mut)}.cl .clo b{color:var(--tx)}
+.cl .clt{font-weight:700;color:var(--ok);white-space:nowrap}
+.cl .cladd{margin-top:10px;border:1px dashed var(--ac);background:none;color:var(--ac);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.cl .clx{border:0;background:none;color:var(--mut);cursor:pointer;font-size:1.1rem;padding:0 6px}.cl .cln{color:var(--mut);font-size:.78rem;margin-top:14px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script></head><body>
+<div id="app"></div><div id="modal"></div><div id="modal2"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POSTOS=['CA','CMG','CF','CC','CT','1ºTen','2ºTen','GM','SO','1ºSG','2ºSG','3ºSG','CB','MN','SD'];
+const PO=POSTOS.slice(0,8),PP=POSTOS.slice(8),TSL=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+const SIT=['Ativo','Desligado','Licença'],ROLES={admin:'Administrador',editor:'Editor',consulta:'Consulta'};
+let db=null,D={users:{},people:{},tmft:{},missoes:{},logs:{},prazos:{}},me=null,tab='lista',editId=null,ready=false,dirty=0,F={q:'',cat:'',posto:'',setor:'',sit:'',esp:'',ts:'',sexo:'',d:''};
+let _r=null,importing=false,editT=null;
+function dlg(msg,o={}){return new Promise(res=>{_r=res;$('#modal2').innerHTML=`<div class="ov" style="z-index:20"><div class="md" style="max-width:380px"><p>${esc(msg)}</p>${o.input?`<input id="dI" type="${o.type||'password'}" value="${esc(o.val||'')}" autocomplete="new-password" onkeydown="if(event.key==='Enter')dOk()">`:''}<p class="bt"><button class="pr" onclick="dOk()">${o.ok||'OK'}</button>${o.cancel?'<button onclick="dNo()">Cancelar</button>':''}</p></div></div>`;setTimeout(()=>$('#dI')&&$('#dI').focus(),0)})}
+function dOk(){const v=$('#dI')?$('#dI').value:true;$('#modal2').innerHTML='';_r(v)}
+function dNo(){$('#modal2').innerHTML='';_r(null)}
+const note=m=>dlg(m),ask=m=>dlg(m,{cancel:1,ok:'Confirmar'}),askTxt=(m,v)=>dlg(m,{input:1,type:'text',val:v,cancel:1,ok:'Salvar'}),askPw=m=>dlg(m,{input:1,cancel:1,ok:'Salvar'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const isA=()=>me&&me.role==='admin',canE=()=>me&&me.role!=='consulta';
+const today=()=>new Date().toLocaleDateString('sv');
+async function sha(u,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cp|'+u+'|'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function lsSave(){try{localStorage.setItem('cp_data',JSON.stringify(D))}catch(e){}}
+const AREA={users:'Usuários',people:'Cadastro',tmft:'TMFT',missoes:'Missões/OP',prazos:'SISPRAZO'};
+function desc(c,o){if(!o)return'';if(c==='users')return o.u||'';if(c==='people')return(((o.posto||'')+' '+(o.guerra||o.nome||'')).trim()+(o.nip?' (NIP '+o.nip+')':'')).trim();if(c==='tmft')return(o.setor||'')+' – '+(o.cargo||'');if(c==='missoes')return o.def?'Missão '+o.nome:((o.miss||'(sem missão)')+': '+(o.fn||'')+' '+(o.guerra||o.nome||'')).trim();if(c==='prazos')return(o.t||'')+(o.d?' ('+o.d+')':'');return''}
+function audit(act,area,d){const id=uid(),e={ts:Date.now(),u:(me&&me.u)||'sistema',act,area,desc:d||''};D.logs[id]=e;if(db)db.collection('logs').doc(id).set(e).catch(()=>{});else lsSave()}
+function put(c,id,o,m){const had=!!D[c][id];D[c][id]=o;if(db)db.collection(c).doc(id).set(o).catch(e=>note('Erro ao salvar: '+(e.message||e.code)));else lsSave();audit((m&&m.act)||(had?'editou':'inseriu'),(m&&m.area)||AREA[c],(m&&m.desc)||desc(c,o));render(true)}
+function rem(c,id,m){const o=D[c][id];delete D[c][id];if(db)db.collection(c).doc(id).delete().catch(()=>{});else lsSave();audit('excluiu',(m&&m.area)||AREA[c],(m&&m.desc)||desc(c,o));render(true)}
+const opt=(a,s,b)=>(b?'<option value="">'+b+'</option>':'')+a.map(x=>`<option ${x===s?'selected':''}>${esc(x)}</option>`).join('');
+const setores=()=>[...new Set(Object.values(D.people).map(p=>p.setor).filter(Boolean))].sort();
+const nm=p=>p?`${esc(p.posto||'')} ${esc(p.guerra||p.nome||'')}`:'—';
+
+async function init(){
+ try{if(window.claude)db=await claude.use('db')}catch(e){db=null}
+ if(db){const got={};['users','people','tmft','missoes','logs','prazos'].forEach(c=>db.collection(c).onSnapshot(s=>{D[c]={};s.docs.forEach(d=>D[c][d.id]=d.data());got[c]=1;if(Object.keys(got).length==6)ready=true;render();liveRefresh()},()=>{got[c]=1;if(Object.keys(got).length==6)ready=true;render()}))}
+ else{try{D=Object.assign(D,JSON.parse(localStorage.getItem('cp_data')||'{}'))}catch(e){}ready=true;render()}
+ render();
+}
+document.addEventListener('focusout',()=>{if(dirty){dirty=0;setTimeout(()=>render(),80)}});
+
+/* ---------- Ações padrão de editar/excluir ----------
+ Para um novo tipo de registro: registre em ACT (edit/del) e use acts('tipo', id) na linha da tabela. */
+const ACT={people:{edit:id=>edit(id),del:id=>delPerson(id)},tmft:{edit:id=>{editT=id;scrollTo(0,0);render(true)},del:id=>delT(id)},users:{edit:id=>editUser(id),del:id=>delUser(id)}};
+const acts=(c,id)=>{const a=ACT[c];return `${canE()&&a.edit?`<button onclick="ACT.${c}.edit('${id}')">Editar</button>`:''}${(c==='missoes'?canE():isA())&&a.del?`<button class="dg" onclick="ACT.${c}.del('${id}')">Excluir</button>`:''}`};
+async function editUser(id){const x=D.users[id],n=await askTxt('Novo nome de usuário:',x.u);if(!n)return;const u=n.trim().toLowerCase();if(!u||u===x.u)return;
+ if(Object.values(D.users).some(y=>y.u===u))return note('Usuário já existe.');const pw=await askPw('Defina a senha para "'+u+'" (mín. 6 caracteres):');if(!pw)return;if(pw.length<6)return note('A senha precisa ter ao menos 6 caracteres.');put('users',id,{...x,u,h:await sha(u,pw)})}
+function clrDisp(id){put('people',id,{...D.people[id],disp:{}})}
+/* ---------- Trilha de autoria (log) ---------- */
+const LF={u:'',act:'',area:'',de:'',ate:'',q:'',n:100},fdt=ts=>new Date(ts).toLocaleString('pt-BR'),dkey=ts=>new Date(ts).toLocaleDateString('sv');
+function logFilt(){const q=norm(LF.q);return Object.values(D.logs).filter(l=>(!LF.u||l.u===LF.u)&&(!LF.act||l.act===LF.act)&&(!LF.area||l.area===LF.area)&&(!LF.de||dkey(l.ts)>=LF.de)&&(!LF.ate||dkey(l.ts)<=LF.ate)&&(!q||norm(l.desc+' '+l.u).includes(q))).sort((a,b)=>b.ts-a.ts)}
+function logRes(){const L=logFilt(),V=L.slice(0,LF.n);return `<p class="mu">${L.length} registro(s) no log</p><div class="card sc"><table><tr><th>Data/hora</th><th>Usuário</th><th>Ação</th><th>Área</th><th>Descrição</th></tr>${V.map(l=>`<tr><td>${fdt(l.ts)}</td><td>${esc(l.u)}</td><td><span class="tag ${l.act==='excluiu'?'er':l.act==='inseriu'?'ok':l.act==='editou'?'wn':''}">${esc(l.act)}</span></td><td>${esc(l.area)}</td><td>${esc(l.desc)}</td></tr>`).join('')||'<tr><td colspan="5" class="c">Nenhum registro no log.</td></tr>'}</table></div>${L.length>V.length?`<button onclick="setLF('n',LF.n+200)">Mostrar mais</button>`:''}`}
+function setLF(k,v){LF[k]=v;if(k!=='n')LF.n=100;$('#lres').innerHTML=logRes()}
+const LH=['Data/hora','Usuário','Ação','Área','Descrição'],lrows=()=>logFilt().map(l=>[fdt(l.ts),l.u,l.act,l.area,l.desc]);
+function logXlsx(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([LH,...lrows()]),'Trilha');saveFile('trilha-de-autoria.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function logPdf(){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou.');const doc=new J.jsPDF({orientation:'landscape'});doc.setFontSize(14);doc.text('Trilha de autoria',14,14);doc.setFontSize(9);doc.text(lrows().length+' registro(s) - '+new Date().toLocaleString('pt-BR'),14,20);
+ doc.autoTable({startY:24,styles:{fontSize:7},headStyles:{fillColor:[31,78,121]},columnStyles:{4:{cellWidth:120}},head:[LH],body:lrows()});saveFile('trilha-de-autoria.pdf',doc.output('arraybuffer'))}
+const logBlock=()=>{const L=Object.values(D.logs),us=[...new Set(L.map(l=>l.u))].sort(),ar=[...new Set(L.map(l=>l.area))].sort();
+ return `<h2 style="margin-top:18px">Trilha de autoria (log de alterações)</h2><div class="card g"><label>Busca<input value="${esc(LF.q)}" oninput="setLF('q',this.value)"></label><label>Usuário<select onchange="setLF('u',this.value)">${opt(us,LF.u,'Todos')}</select></label><label>Ação<select onchange="setLF('act',this.value)">${opt(['inseriu','editou','excluiu','importou','exportou','acessou'],LF.act,'Todas')}</select></label>
+<label>Área<select onchange="setLF('area',this.value)">${opt(ar,LF.area,'Todas')}</select></label><label>De<input type="date" value="${LF.de}" onchange="setLF('de',this.value)"></label><label>Até<input type="date" value="${LF.ate}" onchange="setLF('ate',this.value)"></label>
+<label>&nbsp;<button onclick="Object.assign(LF,{u:'',act:'',area:'',de:'',ate:'',q:'',n:100});render(true)">Limpar filtros</button></label></div><div class="bt" style="margin-bottom:8px"><button class="pr" onclick="logXlsx()">Exportar Excel</button><button class="pr" onclick="logPdf()">Exportar PDF</button></div><div id="lres">${logRes()}</div><p class="mu" style="font-size:12px">O log registra usuário, data e hora de cada inclusão, edição, exclusão, importação e acesso. Não há opção de apagar o log.</p>`};
+/* ---------- Login / usuários ---------- */
+const loginView=setup=>`<div class="lg"><h1>${setup?'Primeiro acesso<br><small class=mu>Crie o administrador</small>':'Sistema de Cadastro de Pessoal'}</h1><form class="card" onsubmit="${setup?'doSetup':'doLogin'}(event)">
+<label>Usuário<input id="lu" autocomplete="username" required></label><label>Senha<input id="lp" type="password" autocomplete="current-password" required minlength="${setup?6:1}"></label>
+<div id="lerr" class="er"></div><button class="pr">${setup?'Criar e entrar':'Entrar'}</button></form></div>`;
+async function doLogin(e){e.preventDefault();const u=$('#lu').value.trim().toLowerCase(),h=await sha(u,$('#lp').value);
+ const r=Object.entries(D.users).find(([i,x])=>x.u===u&&x.h===h);if(!r){$('#lerr').textContent='Usuário ou senha inválidos.';return}me={id:r[0],...r[1]};audit('acessou','Sistema','Login realizado');tab='lista';render(true)}
+async function doSetup(e){e.preventDefault();const u=$('#lu').value.trim().toLowerCase(),id=uid();put('users',id,{u,h:await sha(u,$('#lp').value),role:'admin'});me={id,u,role:'admin'};render(true)}
+async function addUser(e){e.preventDefault();const f=e.target,u=f.u.value.trim().toLowerCase();
+ if(Object.values(D.users).some(x=>x.u===u))return note('Usuário já existe.');put('users',uid(),{u,h:await sha(u,f.p.value),role:f.r.value})}
+async function resetPw(id){const x=D.users[id],p=await askPw('Nova senha para "'+x.u+'" (mín. 6 caracteres):');if(!p)return;if(p.length<6)return note('A senha precisa ter ao menos 6 caracteres.');put('users',id,{...x,h:await sha(x.u,p)},{desc:'senha redefinida: '+x.u});note('Senha redefinida.')}
+function setRole(id,r){const admins=Object.values(D.users).filter(x=>x.role==='admin').length;if(D.users[id].role==='admin'&&r!=='admin'&&admins<2)return note('Mantenha ao menos um administrador.');put('users',id,{...D.users[id],role:r})}
+async function delUser(id){if(id===me.id)return note('Você não pode excluir seu próprio usuário.');if(await ask('Excluir o usuário "'+D.users[id].u+'"?'))rem('users',id)}
+const usrView=()=>`<h2>Usuários e níveis de acesso</h2><div class="card"><form class="g" onsubmit="addUser(event)"><label>Usuário<input name="u" required></label><label>Senha<input name="p" type="password" minlength="6" required></label>
+<label>Nível<select name="r">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`)}</select></label><label>&nbsp;<button class="pr">Adicionar</button></label></form></div>
+<div class="card sc"><table><tr><th>Usuário</th><th>Nível</th><th></th></tr>${Object.entries(D.users).map(([i,x])=>`<tr><td>${esc(x.u)}</td><td><select onchange="setRole('${i}',this.value)">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===x.role?'selected':''}>${v}</option>`)}</select></td>
+<td class="bt"><button onclick="resetPw('${i}')">Redefinir senha</button>${acts('users',i)}</td></tr>`).join('')}</table></div>
+<p class="mu">Administrador: tudo, inclusive excluir e gerir usuários. Editor: cadastrar/editar (e excluir registros em Missões/OP). Consulta: apenas visualizar (CPF e dados bancários ocultos).</p>${logBlock()}`;
+
+/* ---------- Cadastro ---------- */
+function cadView(){const p=editId?D.people[editId]||{}:{},v=k=>esc(p[k]||'');
+ const inp=(k,l,t='text',x='')=>`<label>${l}<input name="${k}" type="${t}" value="${v(k)}" ${x}></label>`;
+ return `<h2>${editId?'Editar cadastro':'Novo cadastro'}</h2><form class="card g" onsubmit="savePerson(event)">
+<label>Oficial/Praça<select name="cat" required onchange="catChg(this)">${opt(['O','P'],p.cat,'Selecione')}</select></label><label>Posto/Grad<select name="posto">${opt(p.cat==='O'?PO:p.cat==='P'?PP:POSTOS,p.posto)}</select></label>${inp('esp','Especialidade')}${inp('nip','NIP','text','required')}${inp('nome','Nome completo','text','required')}${inp('guerra','Nome de guerra')}<label>Sexo<select name="sexo">${opt(['M','F'],p.sexo,'—')}</select></label>
+${inp('setor','Setor','text','list="ds"')}<datalist id="ds">${setores().map(s=>`<option>${esc(s)}</option>`).join('')}</datalist>${inp('ident','Identidade')}${inp('cpf','CPF','text','placeholder="000.000.000-00"')}${inp('tel','Telefone','tel')}${inp('email','E-mail','email')}<label>TS (Tipo sanguíneo)<select name="ts">${opt(TSL,p.ts,'—')}</select></label>
+${inp('banco','Banco')}${inp('ag','Agência')}${inp('conta','Conta')}<label>Situação<select name="sit">${opt(SIT,p.sit||'Ativo')}</select></label>
+<label class="w">Observação<textarea name="obs" rows="3">${v('obs')}</textarea></label>
+<div class="w bt"><button class="pr">Salvar</button>${editId?'<button type="button" onclick="editId=null;render(true)">Cancelar</button>':''}</div></form>${editId?'':impCard()}`}
+function catChg(el){el.form.posto.innerHTML=opt(el.value==='O'?PO:el.value==='P'?PP:POSTOS,'')}
+async function savePerson(e){e.preventDefault();const o=Object.fromEntries(new FormData(e.target)),id=editId||uid();
+ if(Object.entries(D.people).some(([i,p])=>i!==id&&p.nip&&p.nip===o.nip)&&!(await ask('Já existe cadastro com este NIP. Salvar mesmo assim?')))return;
+ put('people',id,{...(D.people[id]||{}),...o});editId=null;tab='lista';render(true)}
+async function delPerson(id){if(await ask('Excluir este cadastro definitivamente?'))rem('people',id)}
+async function delT(id){if(await ask('Remover esta linha da TMFT?'))rem('tmft',id)}
+function edit(id){editId=id;tab='cad';render(true)}
+
+/* ---------- Listas / busca ---------- */
+function filt(){const q=F.q.toLowerCase();return Object.entries(D.people).filter(([i,p])=>(!q||[p.nome,p.guerra,p.nip,p.cpf,p.ident,p.email].some(v=>(v||'').toLowerCase().includes(q)))&&(!F.cat||p.cat===F.cat)&&(!F.ts||p.ts===F.ts)&&(!F.sexo||p.sexo===F.sexo)&&(!F.posto||p.posto===F.posto)&&(!F.setor||p.setor===F.setor)&&(!F.sit||p.sit===F.sit)&&(!F.esp||(p.esp||'').toLowerCase().includes(F.esp.toLowerCase())))
+ .sort((a,b)=>POSTOS.indexOf(a[1].posto)-POSTOS.indexOf(b[1].posto)||(a[1].guerra||'').localeCompare(b[1].guerra||''))}
+const sitTag=s=>`<span class="tag ${s==='Ativo'?'ok':s==='Licença'?'wn':'er'}">${esc(s||'—')}</span>`;
+let SHOWD=false;
+const lrow=([i,p])=>`<tr><td>${esc(p.posto)}</td><td>${esc(p.guerra)}</td><td>${esc(p.nome)}</td><td>${esc(p.nip)}</td><td>${esc(p.ts)}</td><td>${esc(p.sexo)}</td><td>${esc(p.setor)}</td><td>${sitTag(p.sit)}</td>
+<td class="bt"><button onclick="ver('${i}')">Ver</button>${acts('people',i)}</td></tr>`;
+function listSel(){const L=filt();return F.sit==='Desligado'?L.filter(([i,p])=>p.sit==='Desligado'):L.filter(([i,p])=>p.sit!=='Desligado')}
+function resHTML(){const L=filt(),act=L.filter(([i,p])=>p.sit!=='Desligado'),des=L.filter(([i,p])=>p.sit==='Desligado'),only=F.sit==='Desligado',open=SHOWD||only,
+ head='<tr><th>Posto</th><th>Nome de guerra</th><th>Nome completo</th><th>NIP</th><th>TS</th><th>Sexo</th><th>Setor</th><th>Situação</th><th></th></tr>',
+ tbl=(r,msg)=>`<div class="card sc"><table>${head}${r.map(lrow).join('')||`<tr><td colspan="9" class="c">${msg}</td></tr>`}</table></div>`;
+ return (only?'':`<p class="mu">${act.length} registro(s) ativos ou em licença</p>${tbl(act,'Nenhum registro encontrado.')}<div class="bt" style="margin:12px 0 8px"><button onclick="SHOWD=!SHOWD;$('#res').innerHTML=resHTML()">${open?'Ocultar':'Mostrar'} militares desligados (${des.length})</button></div>`)+(open?`<h2 style="margin-top:10px">Militares desligados (${des.length})</h2>${tbl(des,'Nenhum militar desligado encontrado.')}`:'')}
+function setF(k,v){F[k]=v;$('#res').innerHTML=resHTML()}
+const listView=()=>`<h2>Listas / Busca</h2><div class="card g"><label>Busca (nome, NIP, CPF…)<input value="${esc(F.q)}" oninput="setF('q',this.value)"></label>
+<label>Oficial/Praça<select onchange="setF('cat',this.value)">${opt(['O','P'],F.cat,'Todos')}</select></label><label>Posto/Grad<select onchange="setF('posto',this.value)">${opt(POSTOS,F.posto,'Todos')}</select></label><label>Setor<select onchange="setF('setor',this.value)">${opt(setores(),F.setor,'Todos')}</select></label>
+<label>Situação<select onchange="setF('sit',this.value)">${opt(SIT,F.sit,'Todas')}</select></label><label>Especialidade<input value="${esc(F.esp)}" oninput="setF('esp',this.value)"></label><label>TS<select onchange="setF('ts',this.value)">${opt(TSL,F.ts,'Todos')}</select></label><label>Sexo<select onchange="setF('sexo',this.value)">${opt(['M','F'],F.sexo,'Todos')}</select></label>
+<label>&nbsp;<button onclick="F={q:'',cat:'',posto:'',setor:'',sit:'',esp:'',ts:'',sexo:'',d:F.d};render(true)">Limpar filtros</button></label></div><div class="bt" style="margin-bottom:8px"><button class="pr" onclick="exportXlsx()">Exportar Excel</button><button class="pr" onclick="exportPdf()">Exportar PDF</button></div><div id="res">${resHTML()}</div>`;
+function ver(id){const p=D.people[id],r=canE(),L=[['Oficial/Praça','cat'],['Posto/Grad','posto'],['Especialidade','esp'],['NIP','nip'],['Nome completo','nome'],['Nome de guerra','guerra'],['Sexo','sexo'],['Setor','setor'],['Identidade','ident'],['CPF','cpf',1],['Telefone','tel'],['E-mail','email'],['TS','ts'],['Banco','banco',1],['Agência','ag',1],['Conta','conta',1],['Situação','sit'],['Observação','obs']];
+ $('#modal').innerHTML=`<div class="ov" onclick="$('#modal').innerHTML=''"><div class="md" onclick="event.stopPropagation()"><h2>${esc(p.nome)}</h2><dl>${L.map(([l,k,s])=>`<dt>${l}</dt><dd>${s&&!r?'<span class="mu">restrito</span>':esc(p[k])||'—'}</dd>`).join('')}</dl><p><button onclick="$('#modal').innerHTML=''">Fechar</button></p></div></div>`}
+
+/* ---------- Exportar / importar ---------- */
+const COLS=[['Oficial/Praça','cat'],['Posto/Grad','posto'],['Especialidade','esp'],['NIP','nip'],['Nome completo','nome'],['Nome de guerra','guerra'],['Sexo','sexo'],['Setor','setor'],['Identidade','ident'],['CPF','cpf',1],['Telefone','tel'],['E-mail','email'],['TS','ts'],['Banco','banco',1],['Agência','ag',1],['Conta','conta',1],['Situação','sit'],['Observação','obs']];
+async function saveFile(name,data){let d=null;try{if(window.claude&&claude.use)d=await claude.use('downloads')}catch(e){}
+ if(d){try{await d.save({filename:name,data});return}catch(e){}}
+ try{const t=name.endsWith('.pdf')?'application/pdf':name.endsWith('.csv')?'text/csv;charset=utf-8':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',u=URL.createObjectURL(new Blob([data],{type:t})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){note('Não foi possível gerar o arquivo.')}}
+function exportXlsx(){if(!window.XLSX)return note('A biblioteca de Excel não carregou. Verifique a conexão e recarregue.');const c=COLS.filter(x=>!x[2]||canE()),ws=XLSX.utils.aoa_to_sheet([c.map(x=>x[0]),...listSel().map(([i,p])=>c.map(x=>p[x[1]]||''))]),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Pessoal');saveFile('lista-pessoal.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function exportPdf(){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou. Verifique a conexão e recarregue.');const r=listSel(),doc=new J.jsPDF({orientation:'landscape'});
+ doc.setFontSize(14);doc.text('Cadastro de Pessoal - Lista',14,14);doc.setFontSize(9);doc.text(r.length+' registro(s) - '+new Date().toLocaleDateString('pt-BR'),14,20);
+ doc.autoTable({startY:24,styles:{fontSize:8},headStyles:{fillColor:[31,78,121]},head:[['Posto/Grad','Nome de guerra','Nome completo','NIP','Especialidade','Setor','Telefone','Situação']],body:r.map(([i,p])=>[p.posto,p.guerra,p.nome,p.nip,p.esp,p.setor,p.tel,p.sit].map(v=>v||''))});
+ saveFile('lista-pessoal.pdf',doc.output('arraybuffer'))}
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9/]+/g,' ').trim();
+const MAP={cat:['oficial/praca','oficial praca','o/p','categoria'],posto:['posto/grad','posto','graduacao','posto/graduacao','posto grad'],esp:['especialidade','esp'],nip:['nip'],nome:['nome completo','nome'],guerra:['nome de guerra','guerra'],setor:['setor'],ident:['identidade','rg'],cpf:['cpf'],tel:['telefone','tel','celular'],email:['e mail','email'],ts:['ts','tipo sanguineo','tp'],sexo:['sexo','genero'],banco:['banco','dados bancarios'],ag:['agencia','ag'],conta:['conta'],sit:['situacao'],obs:['observacao','obs']};
+let IMP=[];
+function parseRow(r){const o={};for(const[k,v]of Object.entries(r)){const key=Object.keys(MAP).find(m=>MAP[m].includes(norm(k)));if(key&&String(v).trim())o[key]=String(v).trim()}
+ if(o.posto){const m=POSTOS.find(x=>norm(x).replace(/ /g,'')===norm(o.posto).replace(/ /g,''));if(m)o.posto=m}
+ if(o.cat){const c=norm(o.cat)[0];o.cat=c==='o'?'O':c==='p'?'P':''}
+ if(!o.cat)o.cat=PO.includes(o.posto)?'O':PP.includes(o.posto)?'P':'';
+ const t=norm(o.sit);o.sit=t.startsWith('deslig')?'Desligado':t.startsWith('licen')?'Licença':'Ativo';return o}
+function readImp(f){if(!f)return;if(!window.XLSX)return note('A biblioteca de Excel não carregou. Recarregue a página.');const fr=new FileReader();
+ fr.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false}),H=Object.keys(rows[0]||{}),bad=H.filter(h=>!Object.values(MAP).some(l=>l.includes(norm(h))));
+  IMP=rows.map(parseRow).filter(o=>o.nome||o.nip).map(o=>{const ex=Object.entries(D.people).find(([i,p])=>o.nip&&p.nip===o.nip);return{o,id:ex&&ex[0]}});
+  const up=IMP.filter(x=>x.id).length;
+  $('#imp').innerHTML=IMP.length?`<p>${IMP.length} linha(s) válidas: <b>${IMP.length-up}</b> novas e <b>${up}</b> atualizações (NIP já cadastrado).</p>${bad.length?`<p class="wn">Colunas ignoradas: ${bad.map(esc).join(', ')}</p>`:''}
+  <div class="sc"><table><tr><th>Posto</th><th>Nome de guerra</th><th>Nome</th><th>NIP</th><th>Setor</th><th>Situação</th></tr>${IMP.slice(0,5).map(x=>`<tr><td>${esc(x.o.posto)}</td><td>${esc(x.o.guerra)}</td><td>${esc(x.o.nome)}</td><td>${esc(x.o.nip)}</td><td>${esc(x.o.setor)}</td><td>${esc(x.o.sit)}</td></tr>`).join('')}</table></div><p><button class="pr" id="impb" onclick="doImp()">Importar ${IMP.length} registro(s)</button></p>`:'<p class="er">Nenhum registro reconhecido. Confira se a 1ª linha tem os nomes das colunas.</p>'}catch(x){note('Não foi possível ler o arquivo.')}};fr.readAsArrayBuffer(f)}
+async function doImp(){const b=$('#impb');b.disabled=true;importing=true;let n=0;
+ for(const x of IMP){const id=x.id||uid(),o={...(D.people[id]||{}),...x.o};D.people[id]=o;if(db){try{await db.collection('people').doc(id).set(o)}catch(e){importing=false;return note('Erro ao importar: '+(e.message||e.code))}}n++;b.textContent='Importando '+n+'/'+IMP.length}
+ if(!db)lsSave();IMP=[];importing=false;audit('importou','Cadastro',n+' registro(s) importado(s) de planilha');tab='lista';render(true);note(n+' cadastro(s) importado(s).')}
+function tplXlsx(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([COLS.map(c=>c[0]),['O','CT','Eletrônica','1234567890','FULANO DE TAL','TAL','Setor A','','','(21) 99999-0000','','','','','Ativo','']]),'Modelo');saveFile('modelo-cadastro.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+const impCard=()=>`<div class="card"><h2>Importar planilha (Excel/CSV)</h2><p class="mu">A 1ª linha deve ter os nomes das colunas (Posto/Grad, NIP, Nome Completo, Nome de Guerra, Setor, CPF…). Cadastros com NIP já existente são atualizados. Dica: deixe CPF e Identidade como texto na planilha para não perder zeros à esquerda.</p><div class="bt"><input type="file" accept=".xlsx,.xls,.csv" style="max-width:320px" onchange="readImp(this.files[0])"><button onclick="tplXlsx()">Baixar modelo</button></div><div id="imp"></div></div>`;
+
+/* ---------- Relatórios ---------- */
+function bars(k,order){const c={};Object.values(D.people).forEach(p=>{const v=p[k]||'(vazio)';c[v]=(c[v]||0)+1});const e=Object.entries(c).sort((a,b)=>order?order.indexOf(a[0])-order.indexOf(b[0]):b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));
+ return e.map(([l,n])=>`<div class="bar"><span>${esc(l)}</span><i style="width:${n/m*100}%"></i><b>${n}</b></div>`).join('')||'<p class="mu">Sem dados.</p>'}
+async function exportCsv(){const H=['Oficial/Praça','Posto/Grad','Especialidade','NIP','Nome completo','Nome de guerra','Sexo','Setor','Identidade','CPF','Telefone','E-mail','TS','Banco','Agência','Conta','Situação','Observação'],K=['cat','posto','esp','nip','nome','guerra','sexo','setor','ident','cpf','tel','email','ts','banco','ag','conta','sit','obs'];
+ const t=[H,...Object.values(D.people).map(p=>K.map(k=>p[k]||''))].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+ saveFile('cadastro-pessoal.csv','\ufeff'+t)}
+const relView=()=>{const P=Object.values(D.people),n=s=>P.filter(p=>p.sit===s).length;return `<h2>Relatórios</h2><div class="kp"><div>Total (sem desligados)<b>${P.filter(p=>p.sit!=='Desligado').length}</b></div><div>Ativos<b class="ok">${n('Ativo')}</b></div><div>Licença<b class="wn">${n('Licença')}</b></div><div>Desligados<b class="er">${n('Desligado')}</b></div></div>
+<div class="card"><h2>Por situação</h2>${bars('sit',SIT)}</div><div class="card"><h2>Oficial / Praça</h2>${bars('cat',['O','P'])}</div><div class="card"><h2>Por posto/graduação</h2>${bars('posto',POSTOS)}</div><div class="card"><h2>Por setor</h2>${bars('setor')}</div>
+<div class="bt"><button class="pr" onclick="exportCsv()">Exportar CSV</button><button onclick="print()">Imprimir</button></div>`};
+
+/* ---------- Disponibilidade (vários períodos, confirmado/previsto) ---------- */
+const DF={m:'',c:'',f:''},MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];let AE=null;
+const pad=n=>String(n).padStart(2,'0'),fd=d=>d?d.split('-').reverse().join('/'):'',isC=a=>a.conf!=='Previsto',ov=(a,s,e)=>a.ini<=e&&(a.fim||a.ini)>=s;
+const days=a=>Math.round((Date.parse(a.fim||a.ini)-Date.parse(a.ini))/864e5)+1;
+const AFB=p=>{if(p.afast)return p.afast;const d=p.disp;return d&&d.st==='Indisponível'&&d.ini?[{id:'old',ini:d.ini,fim:d.fim||d.ini,mot:d.mot||'',conf:'Confirmado'}]:[]},
+ ferAf=p=>(p.ferias||[]).filter(f=>f.ini).map(f=>({id:'fer_'+f.id,ini:f.ini,fim:f.fim||f.ini,mot:'Férias'+(f.ano?' (ref. '+f.ano+')':''),conf:f.conf==='Confirmado'?'Confirmado':'Previsto',fer:1})),AF=p=>[...AFB(p),...ferAf(p),...misAf(p)];
+function status(p){if(p.sit!=='Ativo')return'Indisponível';const t=today(),L=AF(p).filter(a=>ov(a,t,t));return L.some(isC)?'Indisponível':L.length?'Previsto':'Disponível'}
+function afData(){const L=[];Object.entries(D.people).forEach(([pid,p])=>{if(p.sit==='Desligado'||(DF.c&&p.cat!==DF.c))return;AF(p).forEach(a=>L.push({pid,p,a}))});return L}
+function saveAf(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),p=D.people[f.pid];if(!p)return note('Selecione o militar.');if(f.fim&&f.fim<f.ini)return note('A data final não pode ser anterior à inicial.');
+ const a={id:AE?AE.aid:uid(),ini:f.ini,fim:f.fim||f.ini,mot:f.mot||'',conf:f.conf},L=AFB(p).filter(x=>!AE||x.id!==AE.aid);L.push(a);const ed=!!AE;AE=null;put('people',f.pid,{...p,afast:L},{area:'Disponibilidade',act:ed?'editou':'inseriu',desc:desc('people',p)+' · '+fd(a.ini)+' a '+fd(a.fim)+' · '+a.conf+(a.mot?' · '+a.mot:'')})}
+async function delAf(id){const[pid,aid]=id.split('.');if(!(await ask('Excluir este período de afastamento?')))return;const p=D.people[pid];{const x=AFB(p).find(a=>a.id===aid)||{};put('people',pid,{...p,afast:AFB(p).filter(a=>a.id!==aid)},{area:'Disponibilidade',act:'excluiu',desc:desc('people',p)+' · '+fd(x.ini)+' a '+fd(x.fim)+(x.mot?' · '+x.mot:'')})}}
+function setConf(id,v){const[pid,aid]=id.split('.'),p=D.people[pid];put('people',pid,{...p,afast:AFB(p).map(a=>a.id===aid?{...a,conf:v}:a)},{area:'Disponibilidade',desc:desc('people',p)+' · afastamento alterado para '+v})}
+ACT.afast={edit:id=>{const[pid,aid]=id.split('.');AE={pid,aid};scrollTo(0,0);render(true)},del:delAf};
+function afForm(){const pp=AE&&D.people[AE.pid],x=pp?(AFB(pp).find(a=>a.id===AE.aid)||{}):{},pe=Object.entries(D.people).filter(([i,q])=>q.sit!=='Desligado').sort((a,b)=>(a[1].guerra||'').localeCompare(b[1].guerra||''));
+ return `<form class="card g" onsubmit="saveAf(event)"><h2 class="w">${AE?'Editar período':'Lançar afastamento'}</h2>${AE&&pp?`<label>Militar<input value="${esc((pp.posto||'')+' '+(pp.guerra||pp.nome))}" disabled></label><input type="hidden" name="pid" value="${AE.pid}">`:`<label>Militar<select name="pid" required><option value="">Selecione</option>${pe.map(([i,q])=>`<option value="${i}">${esc(q.posto)} ${esc(q.guerra||q.nome)}</option>`).join('')}</select></label>`}
+<label>Início<input type="date" name="ini" required value="${esc(x.ini)}"></label><label>Fim<input type="date" name="fim" value="${esc(x.fim)}"></label><label>Afastamento<select name="conf">${opt(['Confirmado','Previsto'],x.conf||'Confirmado')}</select></label>
+<label class="w">Motivo<input name="mot" value="${esc(x.mot)}" placeholder="Curso, missão, férias…"></label><div class="w bt"><button class="pr">${AE?'Salvar':'Adicionar período'}</button>${AE?'<button type="button" onclick="AE=null;render(true)">Cancelar</button>':''}</div><p class="w mu" style="margin:0">A mesma pessoa pode ter vários períodos: lance um de cada vez.</p></form>`}
+function vbars(t,labels,C,P,leg){const m=Math.max(1,...C.map((c,i)=>c+P[i])),w=labels.length*28;return `<div class="card"><h2>${t}</h2><div class="sc"><div style="display:flex;align-items:flex-end;gap:3px;height:160px;min-width:${w}px">${labels.map((l,i)=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px"><span class="mu">${C[i]+P[i]||''}</span><div style="width:100%;height:${P[i]/m*120}px;background:var(--wn)"></div><div style="width:100%;height:${C[i]/m*120}px;background:var(--pr)"></div></div>`).join('')}</div>
+<div style="display:flex;gap:3px;min-width:${w}px">${labels.map(l=>`<span class="mu" style="flex:1;text-align:center;font-size:11px">${l}</span>`).join('')}</div></div><p class="mu" style="font-size:12px;margin:6px 0 0">${leg||'Azul = confirmado · Laranja = previsto (pessoas indisponíveis)'}</p></div>`}
+const DC={m:''};
+function vbars3(t,labels,C,P,OF,PR,leg){const m=Math.max(1,...C.map((c,i)=>c+P[i])),td=f=>labels.map((l,i)=>`<td>${f(i,l)}</td>`).join('');
+ return `<div class="card"><h2>${t}</h2><div class="sc"><table class="vb" style="min-width:${labels.length*30+34}px;width:100%"><tr><td></td>${td(i=>`<div style="height:160px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><span class="mu">${C[i]+P[i]||''}</span><div style="width:100%;height:${P[i]/m*120}px;background:var(--wn)"></div><div style="width:100%;height:${C[i]/m*120}px;background:var(--pr)"></div></div>`)}</tr>
+<tr><td></td>${td((i,l)=>`<span class="mu">${l}</span>`)}</tr><tr><td><b>OF</b></td>${td(i=>OF[i]||'<span class="mu">·</span>')}</tr><tr><td><b>PR</b></td>${td(i=>PR[i]||'<span class="mu">·</span>')}</tr></table></div><p class="mu" style="font-size:12px;margin:6px 0 0">${leg}</p></div>`}
+function afCharts(){const per={};afData().forEach(x=>{(per[x.pid]=per[x.pid]||{p:x.p,L:[]}).L.push(x.a)});const Ps=Object.values(per),M=DC.m||DF.m||today().slice(0,7),Y=+M.slice(0,4),Mo=+M.slice(5),
+ cnt=(s,e)=>{let c=0,pr=0,o=0,q=0;Ps.forEach(({p,L})=>{const h=L.filter(a=>ov(a,s,e));if(!h.length)return;if(h.some(isC))c++;else pr++;const k=p.cat||(MPO.includes(p.posto)?'O':PP.includes(p.posto)?'P':'');if(k==='O')o++;else if(k==='P')q++});return[c,pr,o,q]},
+ mm=MES.map((_,i)=>cnt(`${Y}-${pad(i+1)}-01`,`${Y}-${pad(i+1)}-31`)),n=new Date(Y,Mo,0).getDate(),dd=Array.from({length:n},(_,i)=>cnt(`${M}-${pad(i+1)}`,`${M}-${pad(i+1)}`)),
+ leg='Azul = confirmado · Laranja = previsto · OF e PR = quantidade de Oficiais e Praças indisponíveis';
+ return `<div class="card g"><label>Mês do gráfico (dia a dia)<input type="month" value="${M}" onchange="DC.m=this.value;render(true)"></label><label>&nbsp;<button onclick="DC.m='';render(true)">Mês atual</button></label></div>`+vbars3('Indisponíveis por mês – '+Y,MES,mm.map(x=>x[0]),mm.map(x=>x[1]),mm.map(x=>x[2]),mm.map(x=>x[3]),leg)+vbars3('Indisponíveis por dia – '+MES[Mo-1]+'/'+Y,dd.map((_,i)=>i+1),dd.map(x=>x[0]),dd.map(x=>x[1]),dd.map(x=>x[2]),dd.map(x=>x[3]),leg)}
+const dispView=()=>{const all=Object.values(D.people).filter(p=>p.sit!=='Desligado'),S=all.map(status),n=k=>S.filter(x=>x===k).length,
+ L=afData().filter(({a})=>(!DF.m||ov(a,DF.m+'-01',DF.m+'-31'))&&(!DF.f||isC(a)===(DF.f==='Confirmado'))).sort((x,y)=>x.a.ini.localeCompare(y.a.ini));
+ return `<h2>Disponibilidade</h2><div class="kp"><div>Disponíveis hoje<b class="ok">${n('Disponível')}</b></div><div>Indisponíveis hoje<b class="er">${n('Indisponível')}</b></div><div>Afastamento previsto hoje<b class="wn">${n('Previsto')}</b></div></div>${canE()?afForm():''}
+<div class="card g"><label>Mês<input type="month" value="${DF.m}" onchange="DF.m=this.value;render(true)"></label><label>Oficial/Praça<select onchange="DF.c=this.value;render(true)">${opt(['O','P'],DF.c,'Todos')}</select></label><label>Afastamento<select onchange="DF.f=this.value;render(true)">${opt(['Confirmado','Previsto'],DF.f,'Todos')}</select></label><label>&nbsp;<button onclick="Object.assign(DF,{m:'',c:'',f:''});render(true)">Limpar filtros</button></label></div>
+<p class="mu">${L.length} período(s) lançado(s)</p><div class="card sc"><table><tr><th>Militar</th><th>O/P</th><th>Setor</th><th>Início</th><th>Fim</th><th>Dias</th><th>Motivo</th><th>Afastamento</th><th></th></tr>${L.map(({pid,p,a})=>`<tr><td>${nm(p)}</td><td>${esc(p.cat)}</td><td>${esc(p.setor)}</td><td>${fd(a.ini)}</td><td>${fd(a.fim)}</td><td>${days(a)}</td><td>${esc(a.mot)}</td>
+<td>${canE()&&!a.fer&&!a.mis?`<select onchange="setConf('${pid}.${a.id}',this.value)">${opt(['Confirmado','Previsto'],isC(a)?'Confirmado':'Previsto')}</select>`:`<span class="tag ${isC(a)?'er':'wn'}">${isC(a)?'Confirmado':'Previsto'}</span>`}</td><td class="bt">${a.fer?'<span class="mu">via Férias</span>':a.mis?'<span class="mu">via Missões/OP</span>':acts('afast',pid+'.'+a.id)}</td></tr>`).join('')||'<tr><td colspan="9" class="c">Nenhum período lançado.</td></tr>'}</table></div>${gmBlock()}${afCharts()}`};
+
+/* ---------- Quadro de disponibilidade (calendário) ---------- */
+const DG={m:'',s:'',o:''},PAL=['#92D050','#FFFF00','#9DC3E6','#F4B183','#C9A0DC','#FFD966','#A9D18E','#F8CBAD'],dim=M=>new Date(+M.slice(0,4),+M.slice(5),0).getDate();
+function mcolor(m){const n=norm(m);if(n.includes('ferias'))return'#A9D18E';if(n.includes('missao'))return'#92D050';if(/^(lit|lt)/.test(n))return'#FFFF00';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return PAL[2+h%(PAL.length-2)]}
+function gmData(){const M=DG.m||today().slice(0,7),n=dim(M),R=[],lg={};
+ Object.entries(D.people).filter(([i,p])=>p.sit!=='Desligado'&&(!DF.c||p.cat===DF.c)&&(!DG.s||p.setor===DG.s)).sort((a,b)=>POSTOS.indexOf(a[1].posto)-POSTOS.indexOf(b[1].posto)||(a[1].guerra||'').localeCompare(b[1].guerra||'')).forEach(([i,p])=>{
+  const L=AF(p).filter(a=>a.ini&&ov(a,M+'-01',M+'-31')).sort((x,y)=>isC(y)-isC(x)),dp=[],segs=[];
+  for(let d=1;d<=n;d++){const ds=`${M}-${pad(d)}`;dp[d]=L.find(a=>a.ini<=ds&&(a.fim||a.ini)>=ds)||null}
+  for(let d=1;d<=n;d++){if(!dp[d])continue;let e=d;while(e<n&&dp[e+1]===dp[d])e++;const a=dp[d],base=a.mot||'Afastamento',col=mcolor(base);lg[base]=col;segs.push({c0:d,c1:e,label:base+(isC(a)?'':' (prev.)'),col,prev:!isC(a)});d=e}
+  if(DG.o&&!segs.length)return;R.push({p,segs})});
+ return{M,n,R,lg}}
+function gmBlock(){const g=gmData(),H=Array.from({length:g.n},(_,i)=>i+1);
+ return `<h2 style="margin-top:8px">Quadro de disponibilidade (calendário)</h2><div class="card g"><label>Mês<input type="month" value="${g.M}" onchange="DG.m=this.value;render(true)"></label><label>Setor<select onchange="DG.s=this.value;render(true)">${opt(setores(),DG.s,'Todos')}</select></label>
+<label>Mostrar<select onchange="DG.o=this.value;render(true)"><option value="">Todos os militares</option><option value="1" ${DG.o?'selected':''}>Só com afastamento no mês</option></select></label><label>&nbsp;<button class="pr" onclick="gmXlsx()">Exportar Excel</button></label></div>
+<p class="mu" style="margin:0 0 6px;font-size:12px">Usa também o filtro Oficial/Praça acima. Períodos previstos aparecem mais claros e com "(prev.)".</p>
+<div class="card sc"><table class="gm"><tr><th>POSTO/GRAD</th><th>ESP</th><th>NIP</th><th>NOME COMPLETO</th><th>SETOR</th><th>O/P</th>${H.map(d=>`<th>${d}</th>`).join('')}</tr>
+${g.R.map(({p,segs})=>{let h='',d=1;while(d<=g.n){const s=segs.find(x=>x.c0===d);if(s){h+=`<td class="gb" colspan="${s.c1-s.c0+1}" style="background:${s.col}${s.prev?';opacity:.6':''}" title="${esc(s.label)}">${esc(s.label)}</td>`;d=s.c1+1}else{h+='<td class="gd"></td>';d++}}
+ return `<tr><td>${esc(p.posto)}</td><td>${esc(p.esp)}</td><td>${esc(p.nip)}</td><td>${esc(p.nome)}</td><td>${esc(p.setor)}</td><td>${esc(p.cat)}</td>${h}</tr>`}).join('')||`<tr><td colspan="${6+g.n}" class="c">Nenhum militar encontrado.</td></tr>`}</table></div>
+<div style="margin-bottom:14px">${Object.entries(g.lg).map(([k,c])=>`<span class="lgd" style="background:${c}">${esc(k)}</span>`).join('')}</div>`}
+async function gmXlsx(){const g=gmData(),E=window.ExcelJS,H=['POSTO/GRAD','ESP','NIP','NOME COMPLETO','SETOR','O/P',...Array.from({length:g.n},(_,i)=>i+1)];
+ if(!E){if(!window.XLSX)return note('As bibliotecas de Excel não carregaram. Recarregue a página.');const ws=XLSX.utils.aoa_to_sheet([H]),mg=[];g.R.forEach(({p,segs},i)=>{const row=[p.posto,p.esp,p.nip,p.nome,p.setor,p.cat];segs.forEach(s=>{row[5+s.c0]=s.label;if(s.c1>s.c0)mg.push({s:{r:i+1,c:5+s.c0},e:{r:i+1,c:5+s.c1}})});XLSX.utils.sheet_add_aoa(ws,[row],{origin:{r:i+1,c:0}})});ws['!merges']=mg;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Quadro '+g.M);return saveFile('quadro-disponibilidade-'+g.M+'.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+ const wb=new E.Workbook(),ws=wb.addWorksheet('Quadro '+g.M),bd={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}},fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c.slice(1)}});
+ const hr=ws.addRow(H);hr.eachCell(c=>{c.font={bold:true,size:9};c.fill=fill('#D9D9D9');c.border=bd;c.alignment={horizontal:'center',vertical:'middle'}});
+ g.R.forEach(({p,segs},i)=>{const r=i+2,row=ws.addRow([p.posto||'',p.esp||'',p.nip||'',p.nome||'',p.setor||'',p.cat||'']);for(let c=1;c<=6+g.n;c++){const x=ws.getCell(r,c);x.border=bd;x.font={size:9};x.alignment={horizontal:c>6?'center':'left',vertical:'middle'}}
+  segs.forEach(s=>{if(s.c1>s.c0)ws.mergeCells(r,6+s.c0,r,6+s.c1);const x=ws.getCell(r,6+s.c0);x.value=s.label;x.fill=fill(s.col);x.font={size:9,bold:true};x.alignment={horizontal:'center',vertical:'middle'};for(let c=6+s.c0;c<=6+s.c1;c++)ws.getCell(r,c).border=bd})});
+ [12,8,14,38,14,6].forEach((w,i)=>ws.getColumn(i+1).width=w);for(let c=7;c<=6+g.n;c++)ws.getColumn(c).width=4.6;
+ const lr=g.R.length+3;ws.getCell(lr,1).value='LEGENDA';ws.getCell(lr,1).font={bold:true};Object.entries(g.lg).forEach(([k,c],i)=>{const x=ws.getCell(lr+1+i,1);x.value=k;x.fill=fill(c);x.font={size:9};ws.mergeCells(lr+1+i,1,lr+1+i,4)});
+ ws.views=[{state:'frozen',xSplit:6,ySplit:1}];
+ try{saveFile('quadro-disponibilidade-'+g.M+'.xlsx',await wb.xlsx.writeBuffer())}catch(x){note('Erro ao gerar o Excel: '+(x.message||x))}}
+/* ---------- TMFT (Tabela Mestra de Força de Trabalho) ---------- */
+function addTmft(e){e.preventDefault();const id=editT||uid();put('tmft',id,{...(D.tmft[id]||{}),...Object.fromEntries(new FormData(e.target))});editT=null;render(true)}
+function tmftForm(){const t=D.tmft[editT]||{},v=k=>esc(t[k]||'');return `<form class="card g" onsubmit="addTmft(event)"><h2 class="w">${editT?'Editar cargo da TMFT':'Novo cargo na TMFT'}</h2>
+<label>Código/Nº<input name="cod" value="${v('cod')}"></label><label>Setor<input name="setor" list="ds" required value="${v('setor')}"></label><datalist id="ds">${setores().map(x=>`<option>${esc(x)}</option>`).join('')}</datalist>
+<label>Cargo/Função<input name="cargo" required value="${v('cargo')}"></label><label>Oficial/Praça<select name="cat">${opt(['O','P'],t.cat,'—')}</select></label>
+<label>Posto/Grad previsto<select name="posto">${opt(POSTOS,t.posto,'—')}</select></label><label>Especialidade prevista<input name="esp" value="${v('esp')}"></label>
+<label class="w">Observação<input name="obs" value="${v('obs')}"></label><div class="w bt"><button class="pr">${editT?'Salvar alterações':'Adicionar à TMFT'}</button>${editT?'<button type="button" onclick="editT=null;render(true)">Cancelar</button>':''}</div></form>`}
+const MAPT={cod:['codigo','cod','numero','n','seq','no','n cargo'],setor:['setor','departamento','divisao'],cargo:['cargo','funcao','cargo/funcao','cargo funcao'],cat:['oficial/praca','o/p','categoria'],posto:['posto/grad','posto','posto previsto','posto/grad previsto','graduacao'],esp:['especialidade','esp','especialidade prevista'],nip:['nip','nip ocupante'],obs:['observacao','obs']};
+function readTmft(f){if(!f)return;if(!window.XLSX)return note('A biblioteca de Excel não carregou. Recarregue a página.');const fr=new FileReader();
+ fr.onload=async e=>{try{const wb=XLSX.read(e.target.result,{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false}),L=[];
+  rows.forEach(rw=>{const o={};for(const[k,v]of Object.entries(rw)){const key=Object.keys(MAPT).find(m=>MAPT[m].includes(norm(k)));if(key&&String(v).trim())o[key]=String(v).trim()}
+   if(!o.cargo&&!o.setor)return;const m=POSTOS.find(x=>norm(x).replace(/ /g,'')===norm(o.posto).replace(/ /g,''));if(m)o.posto=m;if(!o.cat)o.cat=PO.includes(o.posto)?'O':PP.includes(o.posto)?'P':'';
+   const pe=o.nip&&Object.entries(D.people).find(([i,p])=>p.nip===o.nip);delete o.nip;if(pe)o.pid=pe[0];
+   const ex=o.cod&&Object.entries(D.tmft).find(([i,t])=>t.cod===o.cod&&t.setor===o.setor);L.push([ex?ex[0]:uid(),{...(ex?D.tmft[ex[0]]:{}),...o}])});
+  if(!L.length)return note('Nenhuma linha reconhecida. Confira se a 1ª linha tem os nomes das colunas.');
+  if(!(await ask('Importar '+L.length+' linha(s) para a TMFT?')))return;importing=true;
+  for(const[id,o]of L){D.tmft[id]=o;if(db){try{await db.collection('tmft').doc(id).set(o)}catch(x){importing=false;return note('Erro ao importar: '+(x.message||x.code))}}}
+  if(!db)lsSave();importing=false;audit('importou','TMFT',L.length+' linha(s) importada(s) de planilha');render(true);note(L.length+' linha(s) importada(s).')}catch(x){importing=false;note('Não foi possível ler o arquivo.')}};fr.readAsArrayBuffer(f)}
+const tmftImp=()=>`<div class="card"><h2>Importar TMFT (Excel/CSV)</h2><p class="mu">Colunas aceitas: Código, Setor, Cargo/Função, Oficial/Praça, Posto/Grad, Especialidade, NIP (do ocupante) e Observação.</p><input type="file" accept=".xlsx,.xls,.csv" style="max-width:320px" onchange="readTmft(this.files[0])"></div>`;
+function tmftRows(){return tmftFilt().map(([i,t])=>{const o=D.people[t.pid];return[t.cod,t.setor,t.cargo,t.cat,t.posto,t.esp,o?((o.posto||'')+' '+(o.guerra||o.nome)):'VAGO',t.obs].map(v=>v||'')})}
+const TH=['Cód.','Setor','Cargo/Função','O/P','Posto/Grad','Especialidade','Ocupante','Observação'];
+function tmftXlsx(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([TH,...tmftRows()]),'TMFT');[['Oficiais',QO,PO],['Praças',QP,PP]].forEach(([n,b,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Posto','LOT.','EFT.','ATD'],...qdata(b,a)]),n));saveFile('tmft.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function tmftPdf(){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou.');const doc=new J.jsPDF({orientation:'landscape'});doc.setFontSize(14);doc.text('TMFT - Tabela Mestra de Força de Trabalho',14,14);doc.setFontSize(9);doc.text(new Date().toLocaleDateString('pt-BR'),14,20);
+ doc.autoTable({startY:24,styles:{fontSize:8},headStyles:{fillColor:[31,78,121]},head:[TH],body:tmftRows()});doc.addPage();doc.setFontSize(12);doc.text('Lotação, efetivo e atendimento',14,14);let y=20;[['Oficiais',QO,PO],['Praças',QP,PP]].forEach(([n,b,a])=>{doc.autoTable({startY:y,styles:{fontSize:9,halign:'center'},headStyles:{fillColor:[31,78,121]},head:[[n,'LOT.','EFT.','ATD']],body:qdata(b,a)});y=doc.lastAutoTable.finalY+8});saveFile('tmft.pdf',doc.output('arraybuffer'))}
+function setT(id,pid){put('tmft',id,{...D.tmft[id],pid})}
+const tmftView=()=>{const T=Object.entries(D.tmft).sort((a,b)=>(a[1].setor||'').localeCompare(b[1].setor||'')),occ=t=>t.pid&&D.people[t.pid],S={};
+ T.forEach(([i,t])=>{const k=t.setor||'(sem setor)';S[k]=S[k]||[0,0];S[k][0]++;if(occ(t))S[k][1]++});const pe=Object.entries(D.people).sort((a,b)=>(a[1].guerra||'').localeCompare(b[1].guerra||''));
+ return `<h2>TMFT – Tabela Mestra de Força de Trabalho</h2>
+${canE()?tmftForm()+tmftImp():''}
+${tmftFilterCard()}<div id="tres">${tmftRes()}</div>
+${T.length?`<div class="card sc"><h2>Resumo por setor</h2><table><tr><th>Setor</th><th>Previsto</th><th>Efetivo</th><th>Vagas</th></tr>${Object.entries(S).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v[0]}</td><td>${v[1]}</td><td>${v[0]-v[1]}</td></tr>`).join('')}</table></div>`:''}${tmftCharts()}`};
+
+/* ---------- Filtros da TMFT ---------- */
+const FT={q:'',cat:'',posto:'',setor:'',esp:'',st:''};
+const tOcc=t=>t.pid&&D.people[t.pid],tCat=t=>t.cat||(PO.includes(t.posto)?'O':PP.includes(t.posto)?'P':'');
+const tSt=t=>{const o=tOcc(t);return o?(t.posto&&o.posto!==t.posto?'Posto divergente':'Preenchido'):'Vago'};
+function tmftFilt(){const q=norm(FT.q);return Object.entries(D.tmft).filter(([i,t])=>{const o=tOcc(t)||{};return(!q||norm([t.cod,t.setor,t.cargo,t.esp,t.posto,t.obs,o.nome,o.guerra,o.nip].join(' ')).includes(q))&&(!FT.cat||tCat(t)===FT.cat)&&(!FT.posto||t.posto===FT.posto)&&(!FT.setor||t.setor===FT.setor)&&(!FT.esp||(t.esp||'').toLowerCase().includes(FT.esp.toLowerCase()))&&(!FT.st||tSt(t)===FT.st)})
+ .sort((a,b)=>(a[1].setor||'').localeCompare(b[1].setor||'')||(a[1].cod||'').localeCompare(b[1].cod||'',undefined,{numeric:true}))}
+const tmftFilterCard=()=>`<div class="card g"><label>Busca (cargo, setor, ocupante…)<input value="${esc(FT.q)}" oninput="setFT('q',this.value)"></label><label>Oficial/Praça<select onchange="setFT('cat',this.value)">${opt(['O','P'],FT.cat,'Todos')}</select></label><label>Posto/Grad<select onchange="setFT('posto',this.value)">${opt(POSTOS,FT.posto,'Todos')}</select></label>
+<label>Setor<select onchange="setFT('setor',this.value)">${opt([...new Set(Object.values(D.tmft).map(t=>t.setor).filter(Boolean))].sort(),FT.setor,'Todos')}</select></label><label>Especialidade<input value="${esc(FT.esp)}" oninput="setFT('esp',this.value)"></label><label>Situação<select onchange="setFT('st',this.value)">${opt(['Preenchido','Vago','Posto divergente'],FT.st,'Todas')}</select></label>
+<label>&nbsp;<button onclick="Object.assign(FT,{q:'',cat:'',posto:'',setor:'',esp:'',st:''});render(true)">Limpar filtros</button></label></div><div class="bt" style="margin-bottom:8px"><button class="pr" onclick="tmftXlsx()">Exportar Excel (filtrado)</button><button class="pr" onclick="tmftPdf()">Exportar PDF (filtrado)</button></div>`;
+function setFT(k,v){FT[k]=v;$('#tres').innerHTML=tmftRes()}
+function tmftRes(){const T=tmftFilt(),pe=Object.entries(D.people).sort((a,b)=>(a[1].guerra||'').localeCompare(b[1].guerra||''));
+ return `<div class="kp"><div>Previstos<b>${T.length}</b></div><div>Preenchidos<b class="ok">${T.filter(([i,t])=>tOcc(t)).length}</b></div><div>Vagos<b class="er">${T.filter(([i,t])=>!tOcc(t)).length}</b></div></div>
+<div class="card sc"><table><tr><th>Cód.</th><th>Setor</th><th>Cargo</th><th>Previsto</th><th>Ocupante</th><th>Situação</th><th></th></tr>${T.map(([i,t])=>{const o=tOcc(t),st=tSt(t);return `<tr><td>${esc(t.cod)}</td><td>${esc(t.setor)}</td><td>${esc(t.cargo)}</td><td>${esc(t.cat)} ${esc(t.posto)} ${esc(t.esp)}</td>
+<td>${canE()?`<select onchange="setT('${i}',this.value)"><option value="">— vago —</option>${pe.map(([pi,p])=>`<option value="${pi}" ${pi===t.pid?'selected':''}>${esc(p.posto)} ${esc(p.guerra||p.nome)}</option>`).join('')}</select>`:nm(o)}</td>
+<td><span class="tag ${st==='Vago'?'er':st==='Preenchido'?'ok':'wn'}">${st}</span></td><td class="bt">${acts('tmft',i)}</td></tr>`}).join('')||'<tr><td colspan="7" class="c">Nenhum cargo encontrado.</td></tr>'}</table></div>${qBlock()}`}
+/* ---------- Quadro LOT / EFT / ATD ---------- */
+const ALIAS={'1ºTen':'1T','2ºTen':'2T'},QO=['CA','CMG','CF','CC','CT','1ºTen','2ºTen'],QP=['SO','1ºSG','2ºSG','3ºSG','CB','SD'];
+function qdata(base,all){const L={},E={};Object.values(D.tmft).forEach(t=>{if(FT.setor&&t.setor!==FT.setor)return;L[t.posto]=(L[t.posto]||0)+1});
+ Object.values(D.people).forEach(p=>{if(p.sit==='Desligado'||(FT.setor&&p.setor!==FT.setor))return;E[p.posto]=(E[p.posto]||0)+1});
+ const rows=[...base,...all.filter(k=>!base.includes(k)&&(L[k]||E[k]))].map(k=>[ALIAS[k]||k,L[k]||0,E[k]||0]),tl=rows.reduce((a,x)=>a+x[1],0),te=rows.reduce((a,x)=>a+x[2],0),atd=(l,e)=>l?Math.round(e/l*100)+' %':'-';
+ return[...rows.map(x=>[...x,atd(x[1],x[2])]),['TOTAL',tl,te,atd(tl,te)]]}
+const qTable=(t,rows)=>`<div class="card sc" style="margin:0"><h2>${t}</h2><table class="qt"><tr><th>POSTO</th><th>LOT.</th><th>EFT.</th><th>ATD</th></tr>${rows.map((x,i)=>`<tr${i===rows.length-1?' class="tot"':''}>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const qBlock=()=>`<h2 style="margin-top:8px">Lotação, efetivo e atendimento</h2><div class="g" style="margin-bottom:8px">${qTable('Oficiais',qdata(QO,PO))}${qTable('Praças',qdata(QP,PP))}</div><p class="mu" style="font-size:12px;margin:0 0 14px">LOT. = cargos previstos na TMFT · EFT. = pessoal cadastrado (exceto desligados) · ATD = EFT ÷ LOT.${FT.setor?' · Filtrado pelo setor '+esc(FT.setor):''}</p>`;
+/* ---------- Gráficos da TMFT ---------- */
+function grp(f,order,all){const T=Object.values(D.tmft),c={};T.forEach(t=>{const k=f(t);if(!k)return;c[k]=c[k]||[0,0];c[k][0]++;if(t.pid&&D.people[t.pid])c[k][1]++});if(all)all.forEach(k=>{c[k]=c[k]||[0,0]});const e=Object.entries(c);
+ return(order?e.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0])):e.sort((a,b)=>b[1][0]-a[1][0])).map(([k,v])=>[k,v[0],v[1]])}
+function chart(t,rows,leg){const m=Math.max(1,...rows.map(r=>r[1]));return `<div class="card"><h2>${t}</h2>${rows.map(([l,a,b])=>`<div class="bar" style="grid-template-columns:140px 1fr 56px"><span>${esc(l)}</span><div><i style="width:${a/m*100}%"></i><i style="width:${b/m*100}%;background:var(--ok);margin-top:3px"></i></div><b>${b}/${a}</b></div>`).join('')||'<p class="mu">Sem dados.</p>'}<p class="mu" style="font-size:12px;margin:6px 0 0">${leg||'Azul = previsto · Verde = preenchido'}</p></div>`}
+const tmftCharts=()=>{if(!Object.keys(D.tmft).length)return'';const c=t=>t.cat||(PO.includes(t.posto)?'O':PP.includes(t.posto)?'P':'');
+ return `<h2 style="margin-top:8px">Gráficos da TMFT</h2>`+chart('Oficiais e Praças (total)',grp(t=>({O:'Oficiais',P:'Praças'})[c(t)]||'Não informado',['Oficiais','Praças','Não informado']))+chart('Oficiais por posto',grp(t=>PO.includes(t.posto)&&t.posto,PO,PO))+chart('Praças por graduação',grp(t=>PP.includes(t.posto)&&t.posto,PP,['SO','1ºSG','2ºSG','3ºSG','CB','SD']))+chart('Por especialidade',grp(t=>t.esp||'(sem especialidade)').slice(0,25))};
+/* ---------- Missões / OP (campos conforme a planilha REL_MISSÃO) ---------- */
+const MC=[['miss','Missão/OP'],['fn','Função'],['om','OM'],['setor','Setor'],['cat','O/P'],['posto','Posto/Grad'],['esp','Esp'],['nip','NIP'],['nome','Nome'],['guerra','Nome de guerra'],['sexo','Sexo'],['aloj','Aloj'],['ident','Identidade',1],['cpf','CPF',1],['tp','TS'],['tel','Telefone'],['email','E-mail'],['ida','IDA'],['mIda','Modal (IDA)'],['volta','VOLTA'],['mVolta','Modal (VOLTA)'],['msg','MSG indicação'],['obs','Observação']];
+const MSET=['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','Comandante','CEM','SO-MOR','Ass. Jurídico','Apoios'],MPOSTOS=['AE','VA',...POSTOS],MPO=['AE','VA',...PO];
+const MDL=['fn','om','aloj','mIda','mVolta'],MF={q:'',miss:'',om:'',setor:'',cat:'',posto:'',mIda:'',org:'',sexo:''};let MD=null,MWB=null;
+const mvals=k=>[...new Set([...(k==='fn'?fnCat():[]),...Object.values(D.missoes).map(m=>(m[k]||'').trim()).filter(Boolean)])].sort();
+function misNew(){MD={id:null,miss:MF.miss||''};render(true)}
+function misEdit(id){MD={...D.missoes[id],id};scrollTo(0,0);render(true)}
+async function misDel(id){if(await ask('Excluir este registro?'))rem('missoes',id)}
+ACT.missoes={edit:misEdit,del:misDel};
+const nipk=n=>String(n||'').replace(/\D/g,''),recs=()=>Object.entries(D.missoes).filter(([i,m])=>!m.def&&!m.fdef);
+const mnames=()=>[...new Set([...Object.values(D.missoes).filter(m=>m.def).map(m=>m.nome),...recs().map(([i,m])=>m.miss)].filter(Boolean))].sort();
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pr);color:var(--pt);padding:8px 16px;border-radius:20px;z-index:30;font-size:14px';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const wr=async(id,o)=>{D.missoes[id]=o;if(db)await db.collection('missoes').doc(id).set(o)},rm=async id=>{delete D.missoes[id];if(db)await db.collection('missoes').doc(id).delete()};
+async function bulk(fn){importing=true;try{await fn()}catch(x){importing=false;render(true);return note('Erro: '+(x.message||x.code))}importing=false;if(!db)lsSave();render(true)}
+function fillFrom(pe){Object.assign(MD,{pid:Object.keys(D.people).find(i=>D.people[i]===pe)||MD.pid,ext:false,tp:pe.ts||MD.tp,sexo:pe.sexo||MD.sexo,nip:pe.nip||MD.nip,posto:pe.posto||MD.posto,cat:pe.cat||MD.cat,esp:pe.esp||MD.esp,nome:pe.nome||MD.nome,guerra:pe.guerra||MD.guerra,ident:pe.ident||MD.ident,cpf:pe.cpf||MD.cpf,tel:pe.tel||MD.tel,email:pe.email||MD.email});render(true);toast('Preenchido pelo cadastro')}
+function misFill(silent){const k=nipk(MD.nip);if(!k)return silent||note('Digite o NIP.');const pe=Object.values(D.people).find(p=>nipk(p.nip)===k);if(!pe)return silent||note('NIP não encontrado no Cadastro.');fillFrom(pe)}
+function extPool(){const g={};recs().forEach(([id,m])=>{if(!misExt(m))return;const k=nipk(m.nip)||norm(m.nome||m.guerra);if(!k)return;const sc=Object.keys(m).length;if(!g[k]||sc>=g[k][3])g[k]=[k,m,id,sc]});return Object.values(g).sort((a,b)=>MPOSTOS.indexOf(a[1].posto)-MPOSTOS.indexOf(b[1].posto)||(a[1].guerra||a[1].nome||'').localeCompare(b[1].guerra||b[1].nome||''))}
+function misPickExt(k){const x=extPool().find(y=>y[0]===k);if(!x)return;const m=x[1];['om','cat','posto','esp','nip','nome','guerra','sexo','ident','cpf','tp','tel','email'].forEach(f=>{if(m[f])MD[f]=m[f]});MD.pid='';MD.ext=true;render(true);toast('Dados copiados de outra missão')}
+function misPick(pid){if(pid==='__ext'){MD.pid='';MD.ext=true;render(true);toast('Preencha os dados do militar abaixo');return}if(D.people[pid]){MD.pid=pid;MD.ext=false;fillFrom(D.people[pid])}}
+function misSave(e){e.preventDefault();const id=MD.id||uid(),o={...MD};delete o.id;if(!o.cat)o.cat=MPO.includes(o.posto)?'O':PP.includes(o.posto)?'P':'';Object.keys(o).forEach(k=>o[k]===''&&delete o[k]);if(!o.ord)o.ord=MD.id?Date.now():ordFor(o.miss,o.fn,0);put('missoes',id,o);MD=null;render(true);toast('Registro salvo')}
+function selMiss(i){MF.miss=i<0?'':mnames()[i];render(true)}
+async function missNew(){const n=((await askTxt('Nome da nova missão/operação (ex.: Formosa, Felino):',''))||'').trim();if(!n)return;if(mnames().some(x=>norm(x)===norm(n)))return note('Já existe uma missão com esse nome.');put('missoes',uid(),{def:1,nome:n});MF.miss=n;render(true)}
+async function missRen(){const o=MF.miss,n=((await askTxt('Novo nome da missão:',o))||'').trim();if(!n||n===o)return;if(mnames().some(x=>x!==o&&norm(x)===norm(n)))return note('Já existe uma missão com esse nome.');
+ await bulk(async()=>{for(const[i,m]of Object.entries(D.missoes)){if(m.def&&m.nome===o)await wr(i,{...m,nome:n});else if(!m.def&&m.miss===o)await wr(i,{...m,miss:n})}});audit('editou','Missões/OP','Missão renomeada: '+o+' → '+n);MF.miss=n;render(true)}
+async function missDel(){const n=MF.miss,rs=recs().filter(([i,m])=>m.miss===n);if(!(await ask('Excluir a missão "'+n+'" e seus '+rs.length+' registro(s)?')))return;
+ await bulk(async()=>{for(const[i]of rs)await rm(i);for(const[i,m]of Object.entries(D.missoes))if(m.def&&m.nome===n)await rm(i)});audit('excluiu','Missões/OP','Missão "'+n+'" e '+rs.length+' registro(s)');MF.miss='';render(true)}
+const FN0=['Comandante','CEM','SO-MOR','Ass. Jurídico','M1','Aj M1','Adj M1','M2','Aj M2','Adj M2','M3','Aj M3','Adj M3','M4','Aj M4','Adj M4','M5','Aj M5','Adj M5','M6','Adj M6','M7','Aj M7','Adj M7','M8/9 (OpInf)','Aj M8/9 (OpInf)','Adj M8/9 (OpInf)','M10 (Financeiro)','Aj M10','Adj M10','AR','SECOM','Motorista','Assistente','Auxiliar','Secretário','RP Alte'],VS={sel:{},posto:'',qtd:1};
+const fnCat=()=>[...FN0,...Object.values(D.missoes).filter(m=>m.fdef&&m.nome&&!FN0.includes(m.nome)).map(m=>m.nome).sort()];
+function fnSetor(f){const n=norm(f);if(n==='comandante')return'Comandante';if(n==='cem')return'CEM';if(n==='so mor')return'SO-MOR';if(n.startsWith('ass juridico'))return'Ass. Jurídico';const m=f.match(/(^|\s)M(10|[1-9])(?!\d)/);return m?'M'+m[2]:'Apoios'}
+function vSel(v){VS.sel={};if(v)fnCat().forEach((_,i)=>VS.sel[i]=true);render(true)}
+function vCnt(){const e=$('#vcnt');if(e)e.textContent=Object.values(VS.sel).filter(Boolean).length}
+async function fnNew(){const n=((await askTxt('Nome da nova função (ficará disponível na lista de todas as missões):',''))||'').trim();if(!n)return;if(fnCat().some(x=>norm(x)===norm(n)))return note('Essa função já está na lista.');
+ put('missoes',uid(),{fdef:1,nome:n},{area:'Missões/OP',desc:'Função adicionada à lista: '+n});VS.sel[fnCat().indexOf(n)]=true;render(true)}
+async function fnDel(i){const n=fnCat()[i],e=Object.entries(D.missoes).find(([k,m])=>m.fdef&&m.nome===n);if(!e)return;if(!(await ask('Remover "'+n+'" da lista de funções? As vagas já criadas não são apagadas.')))return;rem('missoes',e[0],{area:'Missões/OP',desc:'Função removida da lista: '+n});VS.sel={};render(true)}
+function ordFor(miss,fn,j){const f=norm(fn||'');if(f){const L=recs().filter(([i,m])=>m.miss===miss&&norm(m.fn||'')===f).map(([i,m])=>m.ord??1e9);if(L.length)return Math.max(...L)+(j+1)/1000}return Date.now()+j}
+async function misVagasFn(){const C=fnCat(),pick=C.filter((_,i)=>VS.sel[i]);if(!MF.miss)return note('Selecione uma missão.');if(!pick.length)return note('Marque ao menos uma função.');
+ const q=Math.max(1,Math.min(50,+VS.qtd||1)),have=new Set(recs().filter(([i,m])=>m.miss===MF.miss).map(([i,m])=>norm(m.fn||''))),dup=pick.filter(f=>have.has(norm(f)));let list=pick;
+ if(dup.length&&!(await ask('Já existem nesta missão: '+dup.join(', ')+'. Adicionar mesmo assim? (Cancelar = ignorar as repetidas)')))list=pick.filter(f=>!have.has(norm(f)));
+ if(!list.length)return note('Nada a adicionar: todas as funções já existem na missão.');let n=0;
+ await bulk(async()=>{for(const f of list){for(let k=0;k<q;k++){const o={miss:MF.miss,ord:ordFor(MF.miss,f,n),fn:f};if(FN0.includes(f))o.setor=fnSetor(f);if(VS.posto){o.posto=VS.posto;o.cat=MPO.includes(VS.posto)?'O':'P'}await wr(uid(),o);n++}}});
+ audit('inseriu','Missões/OP',n+' vaga(s) por função em '+MF.miss+' ('+list.length+' função(ões))');VS.sel={};render(true);toast(n+' vaga(s) adicionada(s)')}
+let XS={src:'',sel:{},full:false};
+const xsList=()=>XS.src==='__ext'?extPool().map(([k,m,id])=>[id,m]):recs().filter(([i,m])=>m.miss===XS.src&&!isVago(m)).sort((a,b)=>(a[1].ord??1e9)-(b[1].ord??1e9));
+function misFromOpen(){if(!MF.miss)return note('Selecione primeiro a missão de destino.');const o=mnames().filter(n=>n!==MF.miss);if(!o.length&&!extPool().length)return note('Não há outras missões com pessoal cadastrado.');XS={src:o[0]||'__ext',sel:{},full:false};misFromDraw()}
+function misFromDraw(){const o=mnames().filter(n=>n!==MF.miss),L=xsList();
+ $('#modal').innerHTML=`<div class="ov"><div class="md"><h2>Importar de outra missão para "${esc(MF.miss)}"</h2><label>Origem<select onchange="XS.src=this.value;XS.sel={};misFromDraw()"><option value="__ext"${XS.src==='__ext'?' selected':''}>Todas as missões — só militares fora do cadastro</option>${opt(o,XS.src)}</select></label>
+<label style="flex-direction:row;align-items:center;gap:8px;margin:8px 0;color:var(--tx)"><input type="checkbox" style="width:auto" ${XS.full?'checked':''} onchange="XS.full=this.checked"> Copiar também função e dados de IDA/VOLTA</label>
+<div class="bt" style="margin-bottom:6px"><button onclick="misFromAll(true)">Marcar todos</button><button onclick="misFromAll(false)">Desmarcar</button></div>
+<div style="max-height:40vh;overflow:auto">${L.map(([i,m])=>`<label style="flex-direction:row;align-items:center;gap:8px;padding:3px 0;color:var(--tx)"><input type="checkbox" style="width:auto" ${XS.sel[i]?'checked':''} onchange="XS.sel['${i}']=this.checked"> ${esc(m.posto)} ${esc(m.guerra||m.nome)} <span class="mu">${esc(m.fn)}${XS.src==='__ext'?' ('+esc(m.miss)+')':''}</span></label>`).join('')||'<p class="mu">Nenhuma pessoa nessa origem.</p>'}</div>
+<p class="bt"><button class="pr" onclick="misFromDo()">Importar selecionados</button><button onclick="$('#modal').innerHTML=''">Cancelar</button></p></div></div>`}
+function misFromAll(v){xsList().forEach(([i])=>XS.sel[i]=v);misFromDraw()}
+async function misFromDo(){const ids=Object.keys(XS.sel).filter(i=>XS.sel[i]&&D.missoes[i]);if(!ids.length)return note('Marque ao menos uma pessoa.');const have=new Set(recs().filter(([i,m])=>m.miss===MF.miss).map(([i,m])=>nipk(m.nip)).filter(Boolean));let n=0,sk=0;$('#modal').innerHTML='';
+ await bulk(async()=>{for(const i of ids){const m=D.missoes[i],k=nipk(m.nip);if(k&&have.has(k)){sk++;continue}const K=['pid','ext','om','cat','posto','esp','nip','nome','guerra','sexo','ident','cpf','tp','tel','email'].concat(XS.full?['fn','setor','aloj','ida','mIda','volta','mVolta','msg','obs']:[]),o={miss:MF.miss,ord:Date.now()+n};K.forEach(x=>{if(m[x])o[x]=m[x]});o.ord=ordFor(MF.miss,o.fn,n);await wr(uid(),o);n++}});audit('inseriu','Missões/OP',n+' pessoa(s) copiadas de '+XS.src+' para '+MF.miss);toast(n+' pessoa(s) importada(s)'+(sk?' ('+sk+' já estavam na missão)':''))}
+const missBar=()=>{const N=mnames(),R=recs(),c=n=>R.filter(([i,m])=>m.miss===n).length;if(MF.miss&&!N.includes(MF.miss))MF.miss='';
+ return `<div class="card"><div class="bt" style="margin-bottom:8px"><button class="${MF.miss?'':'pr'}" onclick="selMiss(-1)">Todas (${R.length})</button>${N.map((n,i)=>`<button class="${MF.miss===n?'pr':''}" onclick="selMiss(${i})">${esc(n)} (${c(n)})</button>`).join('')}</div>${canE()?`<div class="bt"><button onclick="missNew()">+ Nova missão</button>${MF.miss?`<button onclick="missRen()">Renomear</button>${isA()?`<button class="dg" onclick="missDel()">Excluir missão</button>`:''}`:''}</div>`:''}${N.length?'':'<p class="mu" style="margin:8px 0 0">Crie a primeira missão (ex.: Formosa, Felino) ou importe uma planilha.</p>'}</div>`};
+const misVagasFnCard=()=>{const C=fnCat(),cnt=Object.values(VS.sel).filter(Boolean).length;return `<div class="card"><h2>Adicionar vagas por funções em "${esc(MF.miss)}"</h2><p class="mu" style="margin:0 0 8px;font-size:13px">Marque as funções (ou use "Marcar todas" para adicionar tudo de uma vez). O posto é opcional e pode ser preenchido depois. Se faltar uma função, use "Nova função na lista".</p>
+<div class="bt" style="margin-bottom:8px"><button onclick="vSel(true)">Marcar todas</button><button onclick="vSel(false)">Desmarcar</button><button onclick="fnNew()">➕ Nova função na lista</button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 10px;margin-bottom:10px;max-height:260px;overflow:auto">${C.map((f,i)=>`<div style="display:flex;align-items:center;gap:4px"><label style="flex-direction:row;align-items:center;gap:6px;color:var(--tx);font-size:14px"><input type="checkbox" style="width:auto" ${VS.sel[i]?'checked':''} onchange="VS.sel[${i}]=this.checked;vCnt()"> ${esc(f)}</label>${i>=FN0.length&&isA()?`<button type="button" class="dg" style="padding:0 6px" title="Remover da lista" onclick="fnDel(${i})">×</button>`:''}</div>`).join('')}</div>
+<div class="g"><label>Posto/Grad (opcional)<select onchange="VS.posto=this.value">${opt(MPOSTOS,VS.posto,'— sem posto —')}</select></label><label>Quantidade por função<input type="number" min="1" max="50" value="${VS.qtd}" oninput="VS.qtd=this.value"></label><label>&nbsp;<button class="pr" onclick="misVagasFn()">Adicionar <span id="vcnt">${cnt}</span> função(ões)</button></label></div></div>`};
+function misForm(){if(!MD)return `<div class="bt" style="margin-bottom:10px"><button class="pr" onclick="misNew()">+ Novo registro</button>${MF.miss?'<button onclick="misFromOpen()">Importar de outra missão</button>':''}</div>`;
+ const pe=Object.entries(D.people).filter(([i,p])=>p.sit!=='Desligado').sort((a,b)=>POSTOS.indexOf(a[1].posto)-POSTOS.indexOf(b[1].posto)||(a[1].guerra||'').localeCompare(b[1].guerra||''));
+ const f=([k,l])=>k==='sexo'?`<label>${l}<select onchange="MD.sexo=this.value">${opt(['M','F'],MD.sexo,'—')}</select></label>`:k==='miss'?`<label>${l}<select onchange="MD.miss=this.value">${opt(mnames(),MD.miss,'— sem missão —')}</select></label>`:k==='setor'?`<label>${l}<select onchange="MD.setor=this.value">${opt(MSET,MD.setor,'—')}</select></label>`:k==='cat'?`<label>${l}<select onchange="MD.cat=this.value">${opt(['O','P'],MD.cat,'—')}</select></label>`:k==='posto'?`<label>${l}<select onchange="MD.posto=this.value">${opt(MPOSTOS,MD.posto,'—')}</select></label>`
+  :k==='nip'?`<label>${l}<input value="${esc(MD.nip)}" oninput="MD.nip=this.value" onchange="MD.nip=this.value;misFill(true)"></label>`
+  :(k==='ida'||k==='volta')?`<label>${l}<input type="date" value="${/^\d{4}-\d{2}-\d{2}$/.test(MD[k]||'')?MD[k]:''}" oninput="MD.${k}=this.value">${MD[k]&&!/^\d{4}-\d{2}-\d{2}$/.test(MD[k])?`<small class="mu">valor atual: ${esc(MD[k])}</small>`:''}</label>`
+  :`<label>${l}<input ${MDL.includes(k)?`list="dl_${k}"`:''} value="${esc(MD[k])}" oninput="MD.${k}=this.value"></label>`;
+ return `<form class="card g" onsubmit="misSave(event)"><h2 class="w">${MD.id?'Editar registro':'Novo registro'}</h2><p class="w mu" style="margin:0">Nenhum campo é obrigatório. Escolha alguém do cadastro, digite o NIP para preencher automaticamente ou escolha "Outro militar" para digitar os dados de quem não está no cadastro. <b>${MD.ext||misExt(MD)?'Militar fora do cadastro: não aparece em Listas/Busca.':MD.pid?'Vinculado ao cadastro.':''}</b></p>
+<label class="w">Militar: escolher do cadastro ou adicionar outro<select onchange="misPick(this.value)"><option value="">Selecione…</option><option value="__ext"${MD.ext||misExt(MD)?' selected':''}>➕ Outro militar (fora do cadastro)</option>${pe.map(([i,p])=>`<option value="${i}"${i===MD.pid&&!(MD.ext||misExt(MD))?' selected':''}>${esc(p.posto)} ${esc(p.guerra||p.nome)} — ${esc(p.nip)}</option>`).join('')}</select></label>${extPool().length?`<label class="w">Ou escolher militar já lançado em outra missão (fora do cadastro)<select onchange="misPickExt(this.value)"><option value="">Selecione…</option>${extPool().map(([k,m])=>`<option value="${esc(k)}">${esc(m.posto)} ${esc(m.guerra||m.nome)} — ${esc(m.nip)} (${esc(m.miss)})</option>`).join('')}</select></label>`:''}${MC.map(f).join('')}${MDL.map(k=>`<datalist id="dl_${k}">${mvals(k).map(x=>`<option>${esc(x)}</option>`).join('')}</datalist>`).join('')}
+<div class="w bt"><button class="pr">Salvar</button><button type="button" onclick="misFill()">Preencher pelo cadastro (NIP)</button><button type="button" onclick="MD=null;render(true)">Cancelar</button></div></form>`}
+function misFilt(){const q=norm(MF.q);return recs().filter(([i,m])=>(!q||norm([m.miss,m.fn,m.om,m.nip,m.nome,m.guerra,m.posto,m.esp,m.obs].join(' ')).includes(q))&&['miss','om','setor','cat','posto','mIda','sexo'].every(k=>!MF[k]||m[k]===MF[k])&&(!MF.org||(MF.org==='ext'?misExt(m):(!misExt(m)&&!isVago(m)))))
+ .sort((a,b)=>(a[1].miss||'').localeCompare(b[1].miss||'')||((a[1].ord??1e9)-(b[1].ord??1e9)))}
+const isVago=m=>!m.nome&&!m.guerra&&!m.nip;
+let _mi=null;
+function misIdx(){if(_mi)return _mi;const iso=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||''),byNip={},byPid={};recs().forEach(([i,m])=>{if(!iso(m.ida))return;const e={id:'mis_'+i,ini:m.ida,fim:iso(m.volta)?m.volta:m.ida,mot:'Missão: '+(m.miss||'')+(m.fn?' ('+m.fn+')':''),conf:'Confirmado',mis:1};if(m.pid)(byPid[m.pid]=byPid[m.pid]||[]).push(e);const k=nipk(m.nip);if(k)(byNip[k]=byNip[k]||[]).push(e)});
+ return _mi={byNip,byPid,pm:new Map(Object.entries(D.people).map(([i,p])=>[p,i]))}}
+function misAf(p){const I=misIdx(),pid=I.pm.get(p),k=nipk(p.nip),seen=new Set(),L=[];[...(pid&&I.byPid[pid]||[]),...(k&&I.byNip[k]||[])].forEach(e=>{if(!seen.has(e.id)){seen.add(e.id);L.push(e)}});return L}
+const misExt=m=>!isVago(m)&&!(m.pid&&D.people[m.pid])&&!(nipk(m.nip)&&Object.values(D.people).some(p=>nipk(p.nip)===nipk(m.nip)));
+const mfd=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?fd(v):(v||''),mv=(m,k)=>(k==='ida'||k==='volta')?mfd(m[k]):(m[k]||'');
+function misVer(id){const m=D.missoes[id],r=canE();$('#modal').innerHTML=`<div class="ov" onclick="$('#modal').innerHTML=''"><div class="md" onclick="event.stopPropagation()"><h2>${esc(m.fn)} – ${esc(m.guerra||m.nome||'vago')}</h2><dl>${MC.map(([k,l,sx])=>`<dt>${l}</dt><dd>${sx&&!r?'<span class="mu">restrito</span>':esc(mv(m,k))||'—'}</dd>`).join('')}</dl><p><button onclick="$('#modal').innerHTML=''">Fechar</button></p></div></div>`}
+function misRes(){const L=misFilt();
+ return `<div class="kp"><div>Total<b>${L.length}</b></div><div>Vagas<b class="er">${L.filter(([i,m])=>isVago(m)).length}</b></div><div>Oficiais<b>${L.filter(([i,m])=>m.cat==='O').length}</b></div><div>Praças<b>${L.filter(([i,m])=>m.cat==='P').length}</b></div></div>
+<div class="card sc"><table><tr><th>Missão/OP</th><th>Função</th><th>OM</th><th>Setor</th><th>O/P</th><th>Posto/Grad</th><th>Esp</th><th>NIP</th><th>Nome de guerra</th><th>Sexo</th><th>Aloj</th><th>IDA</th><th>Modal (IDA)</th><th>VOLTA</th><th>Modal (VOLTA)</th><th></th></tr>
+${L.map(([i,m])=>`<tr><td><b>${esc(m.miss)}</b></td>${['fn','om','setor','cat','posto','esp','nip'].map(k=>`<td>${esc(m[k])}</td>`).join('')}<td>${isVago(m)?'<span class="tag er">vago</span>':esc(m.guerra||m.nome)}${misExt(m)?' <span class="tag wn" title="Não consta no cadastro">fora do cadastro</span>':''}</td><td>${esc(m.sexo)}</td>${['aloj','ida','mIda','volta','mVolta'].map(k=>`<td>${esc(mv(m,k))}</td>`).join('')}<td class="bt"><button onclick="misVer('${i}')">Ver</button>${acts('missoes',i)}</td></tr>`).join('')||'<tr><td colspan="16" class="c">Nenhum registro encontrado.</td></tr>'}</table></div>${misCharts(L)}`}
+function setMF(k,v){MF[k]=v;$('#mres').innerHTML=misRes()}
+function gchart(t,rows){const R=rows.filter(x=>x[2]>0),m=Math.max(1,...R.map(x=>x[2]));return `<div class="card"><h2>${t}</h2>${R.map(([l,a,b])=>`<div class="bar" style="grid-template-columns:140px 1fr 40px"><span>${esc(l)}</span><div><i style="width:${b/m*100}%;background:var(--ok)"></i></div><b>${b}</b></div>`).join('')||'<p class="mu">Sem dados.</p>'}<p class="mu" style="font-size:12px;margin:6px 0 0">Verde = com pessoal</p></div>`}
+function alojChart(L){const g={};L.forEach(([i,m])=>{if(isVago(m))return;const k=(m.aloj||'').trim()||'(não informado)',c=m.cat||(MPO.includes(m.posto)?'O':PP.includes(m.posto)?'P':'');g[k]=g[k]||[0,0];if(c==='O')g[k][0]++;else if(c==='P')g[k][1]++});
+ const e=Object.entries(g).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1])).slice(0,30),mx=Math.max(1,...e.map(x=>x[1][0]+x[1][1])),to=e.reduce((a,x)=>a+x[1][0],0),tp=e.reduce((a,x)=>a+x[1][1],0);
+ return e.length?`<div class="card"><h2>Pessoal por alojamento (ALOJ)${MF.miss?' – '+esc(MF.miss):''}</h2>${e.map(([l,[o,p]])=>`<div class="bar" style="grid-template-columns:140px 1fr 160px"><span>${esc(l)}</span><div style="display:flex;height:12px"><i style="width:${o/mx*100}%;background:var(--pr);border-radius:6px 0 0 6px"></i><i style="width:${p/mx*100}%;background:var(--wn);border-radius:0 6px 6px 0"></i></div><b>${o+p} (OF ${o} · PR ${p})</b></div>`).join('')}<p class="mu" style="font-size:12px;margin:6px 0 0">Azul = Oficiais (OF) · Laranja = Praças (PR) · Total: ${to+tp} (OF ${to} · PR ${tp})</p></div>`:''}
+function sexoChart(L){const g={M:[0,0,0],F:[0,0,0],'?':[0,0,0]};L.forEach(([i,m])=>{if(isVago(m))return;const k=m.sexo==='M'||m.sexo==='F'?m.sexo:'?',c=m.cat||(MPO.includes(m.posto)?'O':PP.includes(m.posto)?'P':'');g[k][c==='O'?0:c==='P'?1:2]++});
+ const R=[['Masculino (M)','M','var(--pr)'],['Feminino (F)','F','var(--wn)'],['(não informado)','?','var(--mu)']].map(([l,k,c])=>[l,c,...g[k]]).filter(x=>x[2]+x[3]+x[4]>0),tt=R.reduce((a,x)=>a+x[2]+x[3]+x[4],0),mx=Math.max(1,...R.map(x=>x[2]+x[3]+x[4]));
+ return tt?`<div class="card"><h2>Pessoal por sexo (M / F)${MF.miss?' – '+esc(MF.miss):''}</h2>${R.map(([l,c,o,p,x])=>{const t=o+p+x;return `<div class="bar" style="grid-template-columns:140px 1fr 190px"><span>${l}</span><div><i style="width:${t/mx*100}%;background:${c}"></i></div><b>${t} · ${Math.round(t/tt*100)}% (OF ${o} · PR ${p})</b></div>`}).join('')}<p class="mu" style="font-size:12px;margin:6px 0 0">Total: ${tt} pessoas (não conta vagas)</p></div>`:''}
+const misFilterCard=()=>`<div class="card g"><label>Busca (função, nome, NIP, OM…)<input value="${esc(MF.q)}" oninput="setMF('q',this.value)"></label>
+<label>OM<select onchange="setMF('om',this.value)">${opt(mvals('om'),MF.om,'Todas')}</select></label><label>O/P<select onchange="setMF('cat',this.value)">${opt(['O','P'],MF.cat,'Todos')}</select></label>
+<label>Posto/Grad<select onchange="setMF('posto',this.value)">${opt(MPOSTOS,MF.posto,'Todos')}</select></label><label>Setor<select onchange="setMF('setor',this.value)">${opt(MSET,MF.setor,'Todos')}</select></label><label>Sexo<select onchange="setMF('sexo',this.value)">${opt(['M','F'],MF.sexo,'Todos')}</select></label><label>Origem<select onchange="setMF('org',this.value)"><option value="">Todas</option><option value="cad"${MF.org==='cad'?' selected':''}>Do cadastro</option><option value="ext"${MF.org==='ext'?' selected':''}>Fora do cadastro</option></select></label><label>Modal (IDA)<select onchange="setMF('mIda',this.value)">${opt(mvals('mIda'),MF.mIda,'Todos')}</select></label>
+<label>&nbsp;<button onclick="Object.assign(MF,{q:'',om:'',setor:'',cat:'',posto:'',mIda:'',org:'',sexo:''});render(true)">Limpar filtros</button></label></div><div class="bt" style="margin-bottom:8px"><button class="pr" onclick="misXlsx()">Exportar Excel</button><button class="pr" onclick="misPdf()">Exportar PDF</button><button onclick="misXlsxSetor()">Excel por Setor</button><button onclick="misPdfSetor()">PDF por Setor</button>${canE()?'<button class="pr" onclick="busOpen()">Relação do Ônibus</button>':''}</div>`;
+const mcols=()=>MC.filter(c=>!c[2]||canE());
+function misXlsx(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([mcols().map(c=>c[1]),...misFilt().map(([i,m])=>mcols().map(c=>mv(m,c[0])))]),'Missões-OP');saveFile('missoes-op.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function misPdf(){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou.');const K=['miss','fn','om','setor','cat','posto','esp','nip','guerra','sexo','aloj','ida','mIda','volta','mVolta'],lb=k=>MC.find(c=>c[0]===k)[1],L=misFilt(),doc=new J.jsPDF({orientation:'landscape'});
+ doc.setFontSize(14);doc.text('Missões / OP'+(MF.miss?' - '+MF.miss:''),14,14);doc.setFontSize(9);doc.text(L.length+' registro(s) - '+new Date().toLocaleDateString('pt-BR'),14,20);
+ doc.autoTable({startY:24,styles:{fontSize:7},headStyles:{fillColor:[31,78,121]},head:[K.map(lb)],body:L.map(([i,m])=>K.map(k=>(k==='guerra'&&isVago(m))?'VAGO':mv(m,k)))});saveFile('missoes-op.pdf',doc.output('arraybuffer'))}
+const BUS={t:'ida',d:'',fmt:'xlsx',only:true},BH=['POSTO/GRAD','ESPECIALIDADE','NIP','NOME COMPLETO','ID','CPF','TS'];
+function busList(){const k=BUS.t==='ida'?'ida':'volta',mk=BUS.t==='ida'?'mIda':'mVolta',po=p=>{const i=MPOSTOS.indexOf(p);return i<0?99:i};
+ return misFilt().map(x=>x[1]).filter(m=>!isVago(m)&&(!BUS.d||(m[k]||'')===BUS.d)&&(!BUS.only||norm(m[mk]||'').includes('onibus'))).sort((a,b)=>po(a.posto)-po(b.posto)||(a.nome||a.guerra||'').localeCompare(b.nome||b.guerra||''))}
+function busOpen(){BUS.d='';busDraw()}
+function busDraw(){const k=BUS.t==='ida'?'ida':'volta',ds=[...new Set(misFilt().map(x=>x[1]).filter(m=>!isVago(m)&&m[k]).map(m=>m[k]))].sort();
+ $('#modal').innerHTML=`<div class="ov"><div class="md" style="max-width:420px"><h2>Relação do Ônibus${MF.miss?' – '+esc(MF.miss):''}</h2><div class="g" style="grid-template-columns:1fr">
+<label>Relação de<select onchange="BUS.t=this.value;BUS.d='';busDraw()"><option value="ida"${BUS.t==='ida'?' selected':''}>IDA</option><option value="volta"${BUS.t==='volta'?' selected':''}>VOLTA</option></select></label>
+<label>Data de ${BUS.t==='ida'?'IDA':'VOLTA'}<select onchange="BUS.d=this.value;busDraw()"><option value="">Todas as datas</option>${ds.map(d=>`<option value="${esc(d)}"${BUS.d===d?' selected':''}>${esc(mfd(d))}</option>`).join('')}</select></label>
+<label style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="checkbox" style="width:auto" ${BUS.only?'checked':''} onchange="BUS.only=this.checked;busDraw()"> Somente quem tem Modal (${BUS.t==='ida'?'IDA':'VOLTA'}) = ônibus</label>
+<label>Formato<select onchange="BUS.fmt=this.value"><option value="xlsx"${BUS.fmt==='xlsx'?' selected':''}>Excel</option><option value="pdf"${BUS.fmt==='pdf'?' selected':''}>PDF</option></select></label></div>
+<p class="mu">${busList().length} pessoa(s) na relação (vagas não entram). Colunas: ${BH.join(', ')}.</p><p class="bt"><button class="pr" onclick="busGo()">Exportar</button><button onclick="$('#modal').innerHTML=''">Fechar</button></p></div></div>`}
+function busGo(){const L=busList();if(!L.length)return note('Nenhuma pessoa encontrada com esses critérios.');const T='RELAÇÃO DO ÔNIBUS – '+(BUS.t==='ida'?'IDA':'VOLTA')+(MF.miss?' – '+MF.miss:'')+(BUS.d?' – '+mfd(BUS.d):''),
+ fn='onibus-'+BUS.t+(MF.miss?'-'+MF.miss.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_'):'')+(BUS.d?'-'+BUS.d:''),rows=L.map(m=>[m.posto||'',m.esp||'',m.nip||'',m.nome||m.guerra||'',m.ident||'',m.cpf||'',m.tp||'']);
+ if(BUS.fmt==='pdf'){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou.');const doc=new J.jsPDF();doc.setFontSize(13);doc.text(T,14,14);doc.setFontSize(9);doc.text('Total: '+L.length+' pessoa(s) - gerado em '+new Date().toLocaleString('pt-BR'),14,20);
+  doc.autoTable({startY:24,styles:{fontSize:9},headStyles:{fillColor:[31,78,121]},head:[BH],body:rows});saveFile(fn+'.pdf',doc.output('arraybuffer'))}
+ else{if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([[T],[],BH,...rows,[],['TOTAL',L.length]]),'Ônibus '+(BUS.t==='ida'?'IDA':'VOLTA'));saveFile(fn+'.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+ audit('exportou','Missões/OP','Relação do ônibus '+(BUS.t==='ida'?'IDA':'VOLTA')+(MF.miss?' ('+MF.miss+')':'')+': '+L.length+' pessoa(s)');toast('Relação exportada')}
+function bySetor(L){const g={};L.forEach(([i,m])=>{const k=m.setor||'(Sem setor)';(g[k]=g[k]||[]).push([i,m])});const o=k=>{const n=MSET.indexOf(k);return n<0?99:n};return Object.keys(g).sort((a,b)=>o(a)-o(b)||a.localeCompare(b)).map(k=>[k,g[k]])}
+function misXlsxSetor(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const G=bySetor(misFilt());if(!G.length)return note('Não há registros para exportar.');const wb=XLSX.utils.book_new(),used={};
+ G.forEach(([k,L])=>{let n=k.replace(/[\\/?*\[\]:]/g,'').slice(0,28)||'Setor';while(used[n])n+='_';used[n]=1;XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([mcols().map(c=>c[1]),...L.map(([i,m])=>mcols().map(c=>mv(m,c[0])))]),n)});saveFile('missoes-op-por-setor.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function misPdfSetor(){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou.');const G=bySetor(misFilt());if(!G.length)return note('Não há registros para exportar.');const K=['miss','fn','om','cat','posto','esp','nip','guerra','sexo','aloj','ida','mIda','volta','mVolta'],lb=k=>MC.find(c=>c[0]===k)[1],doc=new J.jsPDF({orientation:'landscape'});
+ doc.setFontSize(14);doc.text('Missões / OP - por Setor'+(MF.miss?' - '+MF.miss:''),14,14);let y=20;
+ G.forEach(([k,L])=>{if(y>170){doc.addPage();y=14}doc.setFontSize(11);doc.text(k+' ('+L.length+')',14,y+4);doc.autoTable({startY:y+7,styles:{fontSize:7},headStyles:{fillColor:[31,78,121]},head:[K.map(lb)],body:L.map(([i,m])=>K.map(x=>(x==='guerra'&&isVago(m))?'VAGO':mv(m,x)))});y=doc.lastAutoTable.finalY+10});saveFile('missoes-op-por-setor.pdf',doc.output('arraybuffer'))}
+function mgrp(L,f,order){const c={};L.forEach(([i,m])=>{const k=f(m)||'(não informado)';c[k]=c[k]||[0,0];c[k][0]++;if(!isVago(m))c[k][1]++});const e=Object.entries(c),o=k=>{const n=order.indexOf(k);return n<0?99:n};return(order?e.sort((a,b)=>o(a[0])-o(b[0])):e.sort((a,b)=>b[1][0]-a[1][0])).map(([k,v])=>[k,v[0],v[1]])}
+const LEG='Azul = registros · Verde = com pessoal',misCharts=L=>L.length?`<h2 style="margin-top:8px">Gráficos${MF.miss?' – '+esc(MF.miss):''}</h2>`+gchart('Quantidade por OM',mgrp(L,m=>m.om).sort((a,b)=>b[2]-a[2]).slice(0,30))+gchart('Quantidade por posto/grad',mgrp(L,m=>m.posto,MPOSTOS))+alojChart(L)+sexoChart(L):'';
+const MAPM={fn:['funcao'],om:['om'],cat:['o/p'],posto:['posto/grad','p/g','posto','graduacao'],esp:['esp','especialidade'],nip:['nip'],nome:['nome','nome completo'],guerra:['nome de guerra','guerra'],sexo:['sexo','genero'],aloj:['aloj','alojamento'],setor:['setor'],ident:['identidade','id militar'],cpf:['cpf'],tp:['tp','ts','tipo sanguineo'],tel:['telefone'],email:['email','e mail'],mIda:['modal ida','modal'],volta:['volta'],mVolta:['modal volta'],msg:['msg indicacao','msg ind'],obs:['observacao','obs']};
+function readMis(f){if(!f)return;if(!window.XLSX)return note('A biblioteca de Excel não carregou. Recarregue a página.');const fr=new FileReader();
+ fr.onload=e=>{try{MWB=XLSX.read(e.target.result,{type:'array'});$('#imp').innerHTML=`<div class="g"><label>Aba da planilha<select id="msh" onchange="$('#mnm').value=this.value">${MWB.SheetNames.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label><label>Nome da Missão/OP<input id="mnm" value="${esc(MWB.SheetNames[0])}"></label><label>&nbsp;<button class="pr" onclick="doMisImp()">Importar aba</button></label></div>`}catch(x){note('Não foi possível ler o arquivo.')}};fr.readAsArrayBuffer(f)}
+async function doMisImp(){const sh=$('#msh').value,mn=$('#mnm').value.trim()||sh,rows=XLSX.utils.sheet_to_json(MWB.Sheets[sh],{header:1,defval:'',raw:false,dateNF:'dd/mm/yyyy'});if(!rows.length)return note('Aba vazia.');
+ const H=rows[0].map(norm),idx={},idas=[];H.forEach((h,i)=>{if(h==='ida')idas.push(i);else{const k=Object.keys(MAPM).find(m=>MAPM[m].includes(h));if(k&&idx[k]===undefined)idx[k]=i}});if(idas.length>1){idx.ida=idas[1]}else if(idas.length===1)idx.ida=idas[0];
+ const L=[];rows.slice(1).forEach((r,n)=>{const o={miss:mn,ord:n};for(const[k,i]of Object.entries(idx)){const v=String(r[i]??'').trim();if(v)o[k]=v}if(!o.fn&&!o.nome&&!o.nip&&!o.guerra)return;['ida','volta'].forEach(k=>{const d=o[k]&&pdate(o[k]);if(d)o[k]=d});if(o.nip)o.nip=o.nip.replace(/\s+/g,'');
+  if(o.posto){const x=MPOSTOS.find(p=>norm(p).replace(/ /g,'')===norm(o.posto).replace(/ /g,''));if(x)o.posto=x}if(!o.cat)o.cat=MPO.includes(o.posto)?'O':PP.includes(o.posto)?'P':'';L.push(o)});
+ if(!L.length)return note('Nenhuma linha reconhecida nessa aba. Confira se a 1ª linha tem os nomes das colunas.');
+ const old=Object.entries(D.missoes).filter(([i,m])=>m.miss===mn);if(!(await ask('Importar '+L.length+' linha(s) para "'+mn+'"?'+(old.length?' Já existem '+old.length+' registros com esse nome; eles serão substituídos.':''))))return;
+ importing=true;try{for(const[i]of old){delete D.missoes[i];if(db)await db.collection('missoes').doc(i).delete()}for(const o of L){const id=uid();D.missoes[id]=o;if(db)await db.collection('missoes').doc(id).set(o)}}catch(x){importing=false;return note('Erro ao importar: '+(x.message||x.code))}
+ if(!db)lsSave();importing=false;audit('importou','Missões/OP',L.length+' linha(s) importada(s) na missão '+mn+(old.length?' (substituiu '+old.length+')':''));MF.miss=mn;render(true);note(L.length+' linha(s) importada(s).')}
+function misTpl(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['FUNÇÃO','OM','O/P','POSTO/GRAD','ESP','NIP','NOME','NOME DE GUERRA','ALOJ','IDA','IDENTIDADE','CPF','TS','TELEFONE','EMAIL','IDA','MODAL (IDA)','VOLTA','MODAL (VOLTA)','MSG INDICAÇÃO','OBSERVAÇÃO']]),'Modelo');saveFile('modelo-missoes-op.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+const misImp=()=>`<div class="card"><h2>Importar planilha (Excel/CSV)</h2><p class="mu">Use o layout da planilha REL_MISSÃO (FUNÇÃO, OM, O/P, POSTO/GRAD, ESP, NIP, NOME, NOME DE GUERRA, ALOJ, [1ª IDA: ignorada], IDENTIDADE, CPF, TS (ou TP), TELEFONE, EMAIL, IDA, MODAL (IDA), VOLTA, MODAL (VOLTA), MSG INDICAÇÃO, OBSERVAÇÃO). Escolha a aba e o nome da missão/OP.</p><div class="bt"><input type="file" accept=".xlsx,.xls,.csv" style="max-width:320px" onchange="readMis(this.files[0])"><button onclick="misTpl()">Baixar modelo</button></div><div id="imp" style="margin-top:10px"></div></div>`;
+const misView=()=>`<h2>Missões / OP</h2><p class="mu" style="margin:-6px 0 8px;font-size:12px">Gráficos e tabela atualizam automaticamente conforme os dados são lançados, inclusive por outros usuários.</p><div id="mbar">${missBar()}</div>${canE()?misForm()+(!MD&&MF.miss?misVagasFnCard():'')+(MD?'':misImp()):''}${misFilterCard()}<div id="mres">${misRes()}</div>`;
+/* ---------- FÉRIAS ---------- */
+const FER_D=30,FF={q:'',ano:'',conf:'',pag:'',de:'',ate:'',cat:'',setor:'',gy:''};let FD=null;
+const fdays=a=>a.ini&&a.fim&&a.fim>=a.ini?Math.round((Date.parse(a.fim)-Date.parse(a.ini))/864e5)+1:0;
+const hasN=v=>v!==''&&v!=null,gz=f=>hasN(f.dias)?+f.dias:fdays(f);
+const saldo=(p,ano)=>FER_D-(p.ferias||[]).filter(f=>String(f.ano||'')===String(ano||'')).reduce((a,f)=>a+gz(f),0);
+const restD=(p,f)=>saldo(p,f.ano),fcat=(p,f)=>f.cat||p.cat||(PO.includes(p.posto)?'O':PP.includes(p.posto)?'P':''),fset=(p,f)=>f.setor||p.setor||'';
+const plabel=p=>`${p.posto||''} ${p.guerra||p.nome||''} — ${p.nome||''} (NIP ${p.nip||'s/n'})`.trim();
+const ferMap=()=>{const m={};Object.entries(D.people).forEach(([i,p])=>{if(!m[plabel(p)])m[plabel(p)]=i});return m};
+const yrs=sel=>{const y=new Date().getFullYear(),a=[];for(let i=y+1;i>=y-10;i--)a.push(String(i));if(sel&&!a.includes(String(sel)))a.push(String(sel));return opt(a.sort().reverse(),String(sel||''),'—')};
+function ferNew(){FD={conf:'Previsto',ano:String(new Date().getFullYear()),pag:'N'};render(true)}
+function ferEdit(id){const[pid,fid]=id.split('.'),p=D.people[pid],f=(p.ferias||[]).find(x=>x.id===fid);if(!f)return;FD={...f,pid0:pid,pid,setor:f.setor||p.setor||'',cat:f.cat||p.cat||'',man:hasN(f.dias)&&+f.dias!==fdays(f),dias:hasN(f.dias)?String(f.dias):'',rest:hasN(f.rest)?String(f.rest):''};scrollTo(0,0);render(true)}
+async function ferDel(id){if(!(await ask('Excluir este lançamento de férias?')))return;const[pid,fid]=id.split('.'),p=D.people[pid];{const x=(p.ferias||[]).find(f=>f.id===fid)||{};put('people',pid,{...p,ferias:(p.ferias||[]).filter(f=>f.id!==fid)},{area:'Férias',act:'excluiu',desc:desc('people',p)+' · '+fd(x.ini)+' a '+fd(x.fim)+' · ref. '+(x.ano||'')})}}
+ACT.ferias={edit:ferEdit,del:ferDel};
+function setFer(id,k,v){const[pid,fid]=id.split('.'),p=D.people[pid];put('people',pid,{...p,ferias:(p.ferias||[]).map(f=>f.id===fid?{...f,[k]:v}:f)},{area:'Férias',desc:desc('people',p)+' · '+(k==='conf'?'afastamento':'pagamento')+' alterado para '+v})}
+function fdRestVal(){const p=D.people[FD.pid];if(!p)return'';const o=(p.ferias||[]).filter(f=>f.id!==FD.id&&String(f.ano||'')===String(FD.ano||'')).reduce((a,f)=>a+gz(f),0);return FER_D-o-(hasN(FD.dias)?+FD.dias:fdays(FD))}
+function fdRest(){const el=$('#fdr');if(el)el.value=fdRestVal()}
+function fdDates(){if(!FD.man){const n=fdays(FD);FD.dias=n?String(n):'';const el=$('#fdd');if(el)el.value=FD.dias}fdRest()}
+function ferPick(v){FD.pid=v;const p=D.people[v];if(p){FD.setor=p.setor||'';FD.cat=p.cat||(PO.includes(p.posto)?'O':PP.includes(p.posto)?'P':'')}render(true)}
+async function ferSave(e){e.preventDefault();const pid=FD.pid;if(!pid||!D.people[pid])return note('Selecione o militar.');if(FD.ini&&FD.fim&&FD.fim<FD.ini)return note('A data fim não pode ser anterior à data início.');
+ if(fdRestVal()<0&&!(await ask('Este militar passaria de '+FER_D+' dias de férias no ano de referência '+(FD.ano||'')+' (restariam '+fdRestVal()+'). Salvar mesmo assim?')))return;const p=D.people[pid],a={id:FD.id||uid(),ini:FD.ini||'',fim:FD.fim||'',dias:hasN(FD.dias)?+FD.dias:fdays(FD),rest:'',setor:FD.setor||'',cat:FD.cat||'',conf:FD.conf||'Previsto',ano:FD.ano||'',pag:FD.pag||'',obs:FD.obs||''};
+ if(FD.pid0&&FD.pid0!==pid&&D.people[FD.pid0]){const o=D.people[FD.pid0];put('people',FD.pid0,{...o,ferias:(o.ferias||[]).filter(f=>f.id!==a.id)},{area:'Férias',act:'excluiu',desc:desc('people',o)+' · lançamento transferido para outro militar'})}
+ put('people',pid,{...D.people[pid],ferias:[...(p.ferias||[]).filter(f=>f.id!==a.id),a]},{area:'Férias',act:FD.id?'editou':'inseriu',desc:desc('people',p)+' · '+fd(a.ini)+' a '+fd(a.fim)+' · '+a.conf+' · ref. '+(a.ano||'')});FD=null;render(true);toast('Férias salvas')}
+function ferForm(){if(!FD)return `<div class="bt" style="margin-bottom:10px"><button class="pr" onclick="ferNew()">+ Lançar férias</button></div>`;
+ const pe=Object.entries(D.people).sort((a,b)=>POSTOS.indexOf(a[1].posto)-POSTOS.indexOf(b[1].posto)||(a[1].guerra||'').localeCompare(b[1].guerra||''));
+ return `<form class="card g" onsubmit="ferSave(event)"><h2 class="w">${FD.id?'Editar férias':'Lançar férias'}</h2>
+<label class="w">Militar (registros do cadastro)<select required onchange="ferPick(this.value)"><option value="">Selecione o militar…</option>${pe.map(([i,p])=>`<option value="${i}" ${i===FD.pid?'selected':''}>${esc(plabel(p))}</option>`).join('')}</select></label>
+<label>Setor<input list="dfs" value="${esc(FD.setor)}" oninput="FD.setor=this.value"></label><datalist id="dfs">${setores().map(x=>`<option>${esc(x)}</option>`).join('')}</datalist><label>Oficial/Praça (O ou P)<select onchange="FD.cat=this.value">${opt(['O','P'],FD.cat,'—')}</select></label>
+<label>Data início<input type="date" value="${esc(FD.ini)}" oninput="FD.ini=this.value;fdDates()"></label><label>Data fim<input type="date" value="${esc(FD.fim)}" oninput="FD.fim=this.value;fdDates()"></label>
+<label>Quantidade de dias gozados<input id="fdd" type="number" min="0" value="${esc(FD.dias)}" oninput="FD.dias=this.value;FD.man=this.value!=='';fdRest()"></label><label>Dias restantes (automático: ${FER_D} − gozados no ano)<input id="fdr" readonly value="${fdRestVal()}"></label>
+<label>Afastamento<select onchange="FD.conf=this.value">${opt(['Previsto','Confirmado'],FD.conf)}</select></label><label>Ano de referência<select onchange="FD.ano=this.value;fdRest()">${yrs(FD.ano)}</select></label><label>Pagamento<select onchange="FD.pag=this.value">${opt(['S','N'],FD.pag,'—')}</select></label>
+<label class="w">Observação<input value="${esc(FD.obs)}" oninput="FD.obs=this.value"></label><div class="w bt"><button class="pr">Salvar</button><button type="button" onclick="FD=null;render(true)">Cancelar</button></div></form>`}
+function ferFilt(){const q=norm(FF.q),L=[];Object.entries(D.people).forEach(([pid,p])=>(p.ferias||[]).forEach(f=>L.push({pid,p,f})));
+ return L.filter(({p,f})=>(!q||norm([p.nome,p.guerra,p.nip,p.posto].join(' ')).includes(q))&&(!FF.ano||String(f.ano)===FF.ano)&&(!FF.conf||f.conf===FF.conf)&&(!FF.pag||f.pag===FF.pag)&&(!FF.cat||fcat(p,f)===FF.cat)&&(!FF.setor||fset(p,f)===FF.setor)&&(!(FF.de||FF.ate)||(f.ini&&ov({ini:f.ini,fim:f.fim||f.ini},FF.de||'0000-01-01',FF.ate||'9999-12-31')))).sort((a,b)=>(b.f.ini||'').localeCompare(a.f.ini||''))}
+function ferRes(){const L=ferFilt();
+ return `<div class="kp"><div>Lançamentos<b>${L.length}</b></div><div>Confirmadas<b class="ok">${L.filter(x=>x.f.conf==='Confirmado').length}</b></div><div>Previstas<b class="wn">${L.filter(x=>x.f.conf!=='Confirmado').length}</b></div><div>Pagamento pendente (N)<b class="er">${L.filter(x=>x.f.pag!=='S').length}</b></div></div>
+<div class="card sc"><table><tr><th>Militar</th><th>Setor</th><th>O/P</th><th>Início</th><th>Fim</th><th>Dias gozados</th><th>Dias restantes</th><th>Afastamento</th><th>Ano ref.</th><th>Pagamento</th><th>Observação</th><th></th></tr>${L.map(({pid,p,f})=>{const k=pid+'.'+f.id;return `<tr><td>${nm(p)}</td><td>${esc(fset(p,f))}</td><td>${esc(fcat(p,f))}</td><td>${fd(f.ini)}</td><td>${fd(f.fim)}</td><td>${gz(f)}</td><td class="${restD(p,f)<0?'er':''}">${restD(p,f)}</td>
+<td>${canE()?`<select onchange="setFer('${k}','conf',this.value)">${opt(['Previsto','Confirmado'],f.conf)}</select>`:`<span class="tag ${f.conf==='Confirmado'?'ok':'wn'}">${esc(f.conf)}</span>`}</td><td>${esc(f.ano)}</td>
+<td>${canE()?`<select onchange="setFer('${k}','pag',this.value)">${opt(['S','N'],f.pag,'—')}</select>`:esc(f.pag)}</td><td>${esc(f.obs)}</td><td class="bt">${acts('ferias',k)}</td></tr>`}).join('')||'<tr><td colspan="12" class="c">Nenhum lançamento de férias.</td></tr>'}</table></div>${ferCharts(L)}`}
+function ferCharts(L){const Y=+(FF.gy||new Date().getFullYear()),by={};L.forEach(({pid,p,f})=>{if(f.ini)(by[pid]=by[pid]||{p,L:[]}).L.push(f)});const P=Object.values(by),rg=i=>[`${Y}-${pad(i+1)}-01`,`${Y}-${pad(i+1)}-31`],hit=(x,i)=>x.L.filter(f=>ov({ini:f.ini,fim:f.fim||f.ini},...rg(i)));
+ const m1=MES.map((_,i)=>{let c=0,pr=0;P.forEach(x=>{const h=hit(x,i);if(h.some(f=>f.conf==='Confirmado'))c++;else if(h.length)pr++});return[c,pr]}),
+ m2=MES.map((_,i)=>{let o=0,q=0;P.forEach(x=>{const h=hit(x,i);if(h.length){const k=fcat(x.p,h[0]);if(k==='O')o++;else if(k==='P')q++}});return[o,q]}),
+ yy=[...new Set([String(new Date().getFullYear()),...L.flatMap(({f})=>[f.ini,f.fim]).filter(Boolean).map(d=>d.slice(0,4))])].sort().reverse();
+ return `<h2 style="margin-top:8px">Gráficos de férias</h2><label style="max-width:200px;margin-bottom:10px">Ano do gráfico<select onchange="setFF('gy',this.value)">${opt(yy,String(Y))}</select></label>`+vbars('Pessoas em férias por mês – '+Y,MES,m1.map(x=>x[0]),m1.map(x=>x[1]),'Azul = confirmado · Laranja = previsto (pessoas em férias)')+vbars('Oficiais (O) e Praças (P) em férias por mês – '+Y,MES,m2.map(x=>x[0]),m2.map(x=>x[1]),'Azul = Oficiais (O) · Laranja = Praças (P)')}
+function setFF(k,v){FF[k]=v;$('#fres').innerHTML=ferRes()}
+const FH=['Posto/Grad','Nome de guerra','Nome','NIP','Setor','O/P','Início','Fim','Dias gozados','Dias restantes','Afastamento','Ano ref.','Pagamento','Observação'],
+ frows=()=>ferFilt().map(({p,f})=>[p.posto,p.guerra,p.nome,p.nip,fset(p,f),fcat(p,f),fd(f.ini),fd(f.fim),gz(f),restD(p,f),f.conf,f.ano,f.pag,f.obs].map(v=>v??''));
+function ferXlsx(){if(!window.XLSX)return note('A biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([FH,...frows()]),'Férias');saveFile('ferias.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function ferPdf(){const J=window.jspdf;if(!J)return note('A biblioteca de PDF não carregou.');const doc=new J.jsPDF({orientation:'landscape'});doc.setFontSize(14);doc.text('Férias',14,14);doc.setFontSize(9);doc.text(frows().length+' registro(s) - '+new Date().toLocaleDateString('pt-BR'),14,20);
+ doc.autoTable({startY:24,styles:{fontSize:8},headStyles:{fillColor:[31,78,121]},head:[FH],body:frows()});saveFile('ferias.pdf',doc.output('arraybuffer'))}
+const ferView=()=>{const sets=[...new Set(Object.values(D.people).flatMap(p=>(p.ferias||[]).map(f=>f.setor||p.setor)).filter(Boolean))].sort(),anos=[...new Set(Object.values(D.people).flatMap(p=>(p.ferias||[]).map(f=>String(f.ano||''))).filter(Boolean))].sort();
+ return `<h2>FÉRIAS</h2>${canE()?ferForm():''}<div class="card g"><label>Busca (militar, NIP)<input value="${esc(FF.q)}" oninput="setFF('q',this.value)"></label><label>Ano de referência<select onchange="setFF('ano',this.value)">${opt(anos,FF.ano,'Todos')}</select></label><label>Afastamento<select onchange="setFF('conf',this.value)">${opt(['Previsto','Confirmado'],FF.conf,'Todos')}</select></label>
+<label>Pagamento<select onchange="setFF('pag',this.value)">${opt(['S','N'],FF.pag,'Todos')}</select></label><label>Setor<select onchange="setFF('setor',this.value)">${opt(sets,FF.setor,'Todos')}</select></label><label>Oficial/Praça<select onchange="setFF('cat',this.value)">${opt(['O','P'],FF.cat,'Todos')}</select></label><label>Período: início<input type="date" value="${FF.de}" onchange="setFF('de',this.value)"></label><label>Período: término<input type="date" value="${FF.ate}" onchange="setFF('ate',this.value)"></label>
+<label>&nbsp;<button onclick="Object.assign(FF,{q:'',ano:'',conf:'',pag:'',de:'',ate:'',cat:'',setor:''});render(true)">Limpar filtros</button></label></div><div class="bt" style="margin-bottom:8px"><button class="pr" onclick="ferXlsx()">Exportar Excel</button><button class="pr" onclick="ferPdf()">Exportar PDF</button></div><div id="fres">${ferRes()}</div>`};
+/* ---------- SISPRAZO ---------- */
+const SPSET=['G10','ComSoc'],SPST=['Aberto','Em andamento','Concluído'],SPF={q:'',fs:'',fd:'',pde:'',pate:''};let SPADD=false;
+const spDays=p=>Math.round((Date.parse(p)-Date.parse(today()))/864e5),spLate=x=>x.s!=='Concluído'&&spDays(x.p)<0,spSoon=x=>x.s!=='Concluído'&&spDays(x.p)>=0&&spDays(x.p)<=2;
+const spItems=()=>Object.entries(D.prazos).map(([k,x])=>({k,...x})),spSets=()=>[...new Set([...SPSET,...Object.values(D.prazos).map(x=>x.d).filter(Boolean)])];
+function spFilt(){const q=SPF.q.toLowerCase();return spItems().filter(x=>(!q||((x.t||'')+(x.r||'')+(x.f||'')).toLowerCase().includes(q))&&(!SPF.fd||x.d===SPF.fd)&&(!SPF.fs||(SPF.fs==='Atrasado'?spLate(x):SPF.fs==='Aviso'?spSoon(x):x.s===SPF.fs))&&(!SPF.pde||x.p>=SPF.pde)&&(!SPF.pate||x.p<=SPF.pate)).sort((a,b)=>(a.p||'').localeCompare(b.p||''))}
+function spEdit(k,f,v){const x=D.prazos[k];if(!x)return;const o={...x,[f]:v};if(f==='s')o.c=v==='Concluído'?(x.c||today()):null;const L={t:'título',f:'referência',d:'setor',r:'responsável',p:'prazo',s:'status',o:'observação'};
+ put('prazos',k,o,{desc:desc('prazos',o)+' · '+L[f]+(f==='o'?' alterada':' → '+(f==='p'?fd(v):v))})}
+const SPMAP={t:['titulo','processo','assunto','descricao','nome','demanda'],f:['referencia s','referencias','referencia','ref','documento','doc'],d:['setor','secao','divisao','departamento'],r:['responsavel','resp','encarregado'],p:['prazo','data limite','vencimento','data'],s:['status','situacao'],o:['observacao','observacoes','obs']};
+const spImpCard=()=>`<div class="add on" style="align-items:center;border:1px dashed var(--line);border-radius:8px;padding:10px"><b>Importar planilha</b><input type="file" accept=".xlsx,.xls,.csv" ${canE()?'':'disabled'} onchange="spImp(this.files[0]);this.value=''"><button onclick="spTpl()">Baixar modelo</button><span class="tag">${canE()?'Colunas: Título, Referência(s), Setor, Responsável, Prazo, Status, Observação':'Importação liberada apenas para Editor e Administrador. Seu nível atual: '+ROLES[me.role]+'.'}</span></div>`;
+function spTpl(){if(!window.XLSX)return note('A biblioteca de Excel não carregou. Recarregue a página.');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Título','Referência(s)','Setor','Responsável','Prazo','Status','Observação'],['Exemplo de processo','Ofício 123/2026','G10','Fulano','31/12/2026','Aberto','']]),'Processos');saveFile('modelo-sisprazo.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+async function spImp(f){if(!f)return;if(!window.XLSX)return note('A biblioteca de Excel não carregou. Recarregue a página.');let rows=null,hdr=[];
+ try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});for(const n of wb.SheetNames){const q=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:'',raw:false,dateNF:'dd/mm/yyyy'});if(q.length&&Object.keys(q[0]).some(k=>SPMAP.t.includes(norm(k)))){rows=q;break}if(!hdr.length&&q.length)hdr=Object.keys(q[0])}}catch(e){return note('Não foi possível ler o arquivo.')}
+ if(!rows)return note('Não encontrei a coluna "Título" na planilha.'+(hdr.length?' Colunas encontradas: '+hdr.join(', ')+'.':'')+' A 1ª linha deve ter os nomes das colunas.');
+ const have=new Set(spItems().map(x=>norm(x.t)+'|'+x.p+'|'+(x.d||''))),N=[];let dup=0,bad=0;
+ rows.forEach(rw=>{const o={};for(const[k,v]of Object.entries(rw)){const key=Object.keys(SPMAP).find(m=>SPMAP[m].includes(norm(k)));if(key&&!o[key]&&String(v).trim())o[key]=String(v).trim()}
+  if(!o.t)return;o.p=pdate(o.p);if(!o.p){bad++;return}const t=norm(o.s);o.s=SPST.find(x=>norm(x)===t)||(t.startsWith('conclu')?'Concluído':t.startsWith('andam')?'Em andamento':'Aberto');const k=norm(o.t)+'|'+o.p+'|'+(o.d||'');if(have.has(k)){dup++;return}have.add(k);N.push(o)});
+ if(!N.length)return note('Nenhum processo novo encontrado.'+(dup?' '+dup+' já existiam.':'')+(bad?' '+bad+' sem prazo válido (use datas como 31/12/2026).':''));
+ if(!(await ask('Importar '+N.length+' processo(s)?'+(dup?' '+dup+' já existentes serão ignorados.':'')+(bad?' '+bad+' sem prazo válido serão ignorados.':''))))return;
+ importing=true;let n=Math.max(0,...Object.values(D.prazos).map(x=>x.n||0)),c=0;
+ try{for(const o of N){const id=uid(),x={n:++n,t:o.t,d:o.d||SPSET[0],r:o.r||'—',f:o.f||'',a:'',p:o.p,c:null,s:o.s,o:o.o||''};D.prazos[id]=x;if(db)await db.collection('prazos').doc(id).set(x);c++}}catch(e){importing=false;return note('Erro ao importar: '+(e.message||e.code))}
+ if(!db)lsSave();importing=false;audit('importou','SISPRAZO',c+' processo(s) importado(s) de planilha');render(true);note(c+' processo(s) importado(s).')}
+async function spDel(k){if(await ask('Excluir este processo?'))rem('prazos',k)}
+function spSave(){const g=i=>$('#'+i).value.trim(),t=g('spnt'),d=$('#spnd').value,p=$('#spnp').value;if(!t||!d||!p)return note('Preencha título, setor e prazo.');
+ put('prazos',uid(),{n:Math.max(0,...Object.values(D.prazos).map(x=>x.n||0))+1,t,d,r:g('spnr')||'—',f:g('spnf'),a:today(),p,c:null,s:'Aberto',o:''})}
+function spRows(){const ed=canE()?'':'disabled';return spFilt().map(x=>`<tr><td>${x.n||''}</td><td><input ${ed} value="${esc(x.t)}" onchange="spEdit('${x.k}','t',this.value)" aria-label="Título"></td><td><input ${ed} value="${esc(x.f)}" onchange="spEdit('${x.k}','f',this.value)" aria-label="Referência (s)"></td>
+<td><select ${ed} onchange="spEdit('${x.k}','d',this.value)" aria-label="Setor">${spSets().map(s=>`<option${s===x.d?' selected':''}>${s}</option>`).join('')}</select></td><td><input ${ed} value="${esc(x.r)}" onchange="spEdit('${x.k}','r',this.value)" aria-label="Responsável"></td>
+<td class="${spLate(x)?'late':spSoon(x)?'soon':''}"><input type="date" ${ed} value="${esc(x.p)}" onchange="spEdit('${x.k}','p',this.value)" aria-label="Prazo">${spLate(x)?'<div class="tag">atrasado</div>':spSoon(x)?'<div class="tag">vence em breve</div>':''}</td>
+<td><select ${ed} onchange="spEdit('${x.k}','s',this.value)" aria-label="Status">${SPST.map(s=>`<option${s===x.s?' selected':''}>${s}</option>`).join('')}</select></td><td><textarea ${ed} placeholder="Ações em execução..." onchange="spEdit('${x.k}','o',this.value)" aria-label="Observação">${esc(x.o)}</textarea></td>
+<td>${isA()?`<button class="x" onclick="spDel('${x.k}')" aria-label="Excluir">✕</button>`:''}</td></tr>`).join('')}
+function spTbl(){$('#sptb').innerHTML=spRows();$('#spem').hidden=spFilt().length>0}
+function spTop(){const I=spItems(),done=I.filter(x=>x.s==='Concluído'),opn=I.filter(x=>x.s!=='Concluído'),lt=I.filter(spLate),sn=I.filter(spSoon),dd=done.filter(x=>x.c&&x.a).map(x=>(Date.parse(x.c)-Date.parse(x.a))/864e5),avg=dd.length?Math.round(dd.reduce((a,b)=>a+b,0)/dd.length):0,pct=I.length?Math.round(done.length/I.length*100):0,n=I.length||1,ok=done.length/n*100,lo=lt.length/n*100;
+ return `<section class="kpis">${[['Total',I.length,''],['Abertos',opn.length,'var(--open)'],['Concluídos',done.length,'var(--ok)'],['Atrasados',lt.length,'var(--late)'],['Vencendo em 2 dias',sn.length,'var(--soon)'],['Tempo médio (dias)',avg,'']].map(k=>`<div class="card kpi"><b style="color:${k[2]||'inherit'}">${k[1]}</b><span>${k[0]}</span></div>`).join('')}</section>
+<section class="grid"><div class="card"><h2>Situação geral</h2><div class="donut"><div class="ring" data-pct="${pct}%" style="background:conic-gradient(var(--ok) 0 ${ok}%,var(--late) ${ok}% ${ok+lo}%,var(--open) ${ok+lo}% 100%)"></div><div class="leg"><div><i class="dot" style="background:var(--ok)"></i>Concluídos: ${done.length}</div><div><i class="dot" style="background:var(--open)"></i>Abertos no prazo: ${opn.length-lt.length}</div><div><i class="dot" style="background:var(--late)"></i>Atrasados: ${lt.length}</div></div></div></div>
+<div class="card"><h2>Por setor</h2><div>${spSets().map(s=>{const g=I.filter(x=>x.d===s);if(!g.length)return'';const c=g.filter(x=>x.s==='Concluído').length,o=g.length-c;return `<div class="bar"><span>${esc(s)}</span><div class="track" title="${c} concluídos, ${o} abertos"><i style="width:${c/g.length*100}%;background:var(--ok)"></i><i style="width:${o/g.length*100}%;background:var(--open)"></i></div><em>${g.length}</em></div>`}).join('')||'<div class="empty">Sem dados.</div>'}</div></div></section>`}
+function spXlsx(){if(!window.XLSX)return note('Biblioteca de Excel não carregou. Verifique sua conexão e tente novamente.');const ws=XLSX.utils.json_to_sheet(spFilt().map(x=>({ID:x.n,'Título':x.t,'Referência(s)':x.f||'',Setor:x.d,'Responsável':x.r,Prazo:fd(x.p),Status:x.s,'Observação':x.o||''}))),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Processos');saveFile('processos.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function spPdf(){const J=window.jspdf;if(!J)return note('Biblioteca de PDF não carregou. Verifique sua conexão e tente novamente.');const doc=new J.jsPDF({orientation:'landscape'});doc.text('Processos de trabalho',14,12);
+ doc.autoTable({startY:18,styles:{fontSize:8},head:[['ID','Título','Referência(s)','Setor','Responsável','Prazo','Status','Observação']],body:spFilt().map(x=>[x.n||'',x.t,x.f||'',x.d,x.r,fd(x.p),x.s,x.o||''])});saveFile('processos.pdf',doc.output('arraybuffer'))}
+const spView=()=>{const so=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+ return `<div class="sp"><h1>Processos de trabalho</h1><p class="sub">Acompanhe o que já foi concluído e o que ainda está aberto.</p>${spTop()}
+<section class="card"><h2>Lista de processos</h2><div class="tools"><input type="search" value="${esc(SPF.q)}" oninput="SPF.q=this.value;spTbl()" placeholder="Buscar título, referência ou responsável" aria-label="Buscar">
+<select onchange="SPF.fs=this.value;spTbl()" aria-label="Filtrar por status"><option value="">Todos os status</option><option${SPF.fs==='Aberto'?' selected':''}>Aberto</option><option${SPF.fs==='Em andamento'?' selected':''}>Em andamento</option><option${SPF.fs==='Concluído'?' selected':''}>Concluído</option><option value="Atrasado"${SPF.fs==='Atrasado'?' selected':''}>Atrasados</option><option value="Aviso"${SPF.fs==='Aviso'?' selected':''}>Vencendo em 2 dias</option></select>
+<select onchange="SPF.fd=this.value;spTbl()" aria-label="Filtrar por setor">${so(spSets(),SPF.fd,'Todos os setores')}</select>
+<label class="tag">Prazo de</label><input type="date" value="${SPF.pde}" oninput="SPF.pde=this.value;spTbl()" aria-label="Prazo de"><label class="tag">até</label><input type="date" value="${SPF.pate}" oninput="SPF.pate=this.value;spTbl()" aria-label="Prazo até">
+<button onclick="SPF.pde='';SPF.pate='';render(true)">Limpar prazo</button><button onclick="spXlsx()">Exportar Excel</button><button onclick="spPdf()">Exportar PDF</button>${canE()?`<button class="pri" onclick="SPADD=!SPADD;$('#spadd').classList.toggle('on',SPADD)">Novo processo</button>`:''}</div>
+${spImpCard()}${canE()?`<div class="add${SPADD?' on':''}" id="spadd"><input id="spnt" placeholder="Título" aria-label="Título"><select id="spnd" aria-label="Setor">${so(spSets(),'','Setor')}</select><input id="spnr" placeholder="Responsável" aria-label="Responsável"><input id="spnf" placeholder="Referência (s)" aria-label="Referência (s)"><input id="spnp" type="date" aria-label="Prazo"><button class="pri" onclick="spSave()">Salvar</button></div>`:''}
+<div class="wrap"><table><thead><tr><th>ID</th><th>Título</th><th>Referência (s)</th><th>Setor</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Observação</th><th></th></tr></thead><tbody id="sptb">${spRows()}</tbody></table></div>
+<div class="empty" id="spem"${spFilt().length?' hidden':''}>Nenhum processo encontrado. Ajuste os filtros ou crie um novo.</div></section></div>`};
+/* ---------- CÁLCULO (a partir do HTML anexo) ---------- */
+const clR=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const clP=s=>{const m=s&&s.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);return m?Date.UTC(m[1],m[2]-1,m[3],m[4],m[5]):null};
+function clSp(a,b){const x=clP(a),y=clP(b);if(x===null||y===null||y<x)return null;const ms=y-x;return{c:Math.floor(ms/864e5),h:Math.round((ms%864e5)/36e5*100)/100}}
+const clBase=(s)=>[['Dias inteiros',s.c],['Horas restantes',s.h+'h']];
+const CLM={
+rep:{n:'GRAT REP (2%)',f:[['i','Início','dt','2026-09-13T08:00'],['f','Fim','dt','2026-09-25T12:00'],['s','Soldo (R$)','num',5000]],
+ rule:['Valor diário = 2% do soldo, por dia de missão.','Período ≥ 8h e < 24h conta 1 dia (Decreto 11.002/2022, art. 4º, §1º).','Não é paga junto com diárias; só se alimentação, pousada e locomoção forem custeadas pela União.','Não cumulativa entre as modalidades VI, IN, OP e OR; pode cumular com GRAT REP 10 e com GRAT LOC ESP.','Soldo é o do mês em que a missão é cumprida; cada implantação limitada a 30 dias.'],
+ calc(r){const s=clSp(r.i,r.f);if(!s)return null;const d=s.c+(s.h>=8&&s.h<24?1:0),v=r.s*0.02;return{o:[...clBase(s),['Dias considerados',d],['Valor diário',clR(v)]],t:d*v,u:'$'}}},
+dme:{n:'DME',f:[['i','Início','dt','2026-10-01T07:00'],['f','Fim','dt','2026-10-05T20:00']],
+ rule:['Cada período superior a 12h e até 24h conta 1 DME.','Dias completos (24h) contam normalmente.','Resto acima de 12h adiciona +1 DME.','Exemplo: 21/04/2026 10h → 08/05/2026 16h = 17 DME.'],
+ calc(r){const s=clSp(r.i,r.f);if(!s)return null;const d=s.c+(s.h>12&&s.h<=24?1:0);return{o:clBase(s),t:d,u:'d'}}},
+aux:{n:'Auxílio-Alimentação',f:[['i','Início','dt','2026-09-18T08:01'],['f','Fim','dt','2026-09-19T20:00'],['s','Valor da etapa (R$)','num',11]],
+ rule:['Dia de 24h (serviço de escala) = 10 etapas, limitado a 10 ocorrências no mês.','Serviço/expediente > 8h e < 24h = 5 etapas, limitado a 10 ocorrências.','Esgotados os limites, os dias restantes pagam 1 etapa.','Não é devido junto com diárias; situações não são acumuláveis no mesmo período.'],
+ calc(r){const s=clSp(r.i,r.f);if(!s)return null;const E=Math.min(s.c,10),F=Math.min((s.h>8&&s.h<24?1:0)+Math.max(s.c-10,0),10),G=Math.max(s.c+(s.h>8?1:0)-E-F,0),T=E*10+F*5+G;return{o:[...clBase(s),['Dias 10 etapas',E],['Dias 5 etapas',F],['Dias 1 etapa',G],['Total de etapas',T]],t:T*r.s,u:'$'}}},
+loc:{n:'GRAT LOC ESP (A/B)',f:[['i','Início','dt','2026-09-14T15:40'],['f','Fim','dt','2026-09-24T20:00'],['s','Soldo (R$)','num',5988],['g','Tipo','sel','B',[['A','A (20%)'],['B','B (10%)']]]],
+ rule:['Tipo A = 20% do soldo ao mês; Tipo B = 10% do soldo ao mês.','Proporcional: (% × soldo ÷ 30) × dias considerados.','Resto ≥ 8h conta +1 dia.','Paga junto com GRAT REP referente à mesma missão.'],
+ calc(r){const s=clSp(r.i,r.f);if(!s)return null;const d=s.c+(s.h>=8?1:0),p=r.g==='A'?.2:r.g==='B'?.1:0;return{o:[...clBase(s),['Dias considerados',d],['Percentual',p*100+'%']],t:r.s*p/30*d,u:'$'}}},
+dia:{n:'Diárias',f:[['i','Saída','d','2026-10-05'],['f','Retorno','d','2026-10-09'],['c','Círculo / posto / graduação','sel','D',[['A','A) Cmt. Forças e Natureza Especial'],['B','B) Oficiais-Generais'],['C','C) Oficiais-Superiores'],['D','D) Of. Intermediários, Subalternos, GM e Asp. a Oficial'],['E','E) Suboficiais, Subten., Sargentos, Asp. e Cadetes'],['F','F) Alunos CFO Aeron., OPOR, Col. Naval e EPC'],['G','G) Demais Praças e Praças Especiais']]],['d','Destino','sel','0',[['0','Brasília/Manaus/RJ/SP'],['1','Outras capitais'],['2','Demais deslocamentos']]],['r','Dia do retorno','sel','0.5',[['0.5','50% da diária'],['1','Diária integral'],['0','Sem diária']]],['x','Deslocamento R$ 95,00','sel','0',[['0','Não'],['1','Sim, faz jus']]]],
+ rule:['Valor da diária conforme Anexo III do Decreto 4.307/2002 (círculo × destino).','Diárias por dia de afastamento: cada pernoite fora da sede = 1 diária; o dia do retorno segue a opção escolhida.','Sem redução por permanência na localidade: os §§ 3º e 4º do art. 20 do Decreto 4.307/2002 foram revogados pelo Decreto 12.324/2024.','Adicional de deslocamento de R$ 95,00 somado uma vez, quando o militar fizer jus (não devido nos trajetos feitos em veículo oficial, art. 20, § 2º).','Não acumula com GRAT REP nem com Aux. Alimentação (somente se o militar não tiver as despesas custeadas pela União).'],
+ calc(r){const a=Date.parse(r.i+'T00:00:00Z'),b=Date.parse(r.f+'T00:00:00Z');if(isNaN(a)||isNaN(b)||b<a)return null;const TB={A:[800,700,650],B:[600,515,455],C:[510,450,395],D:[425,380,335],E:[425,380,335],F:[355,315,280],G:[355,315,280]};const N=Math.round((b-a)/864e5),v=TB[r.c][+r.d],q=N+ +r.r,dl=r.x==='1'?95:0;return{o:[['Pernoites',N],['Valor da diária',clR(v)],['Diárias equivalentes',q],['Deslocamento',clR(dl)]],t:q*v+dl,u:'$'}}},
+ajc:{n:'Ajuda de Custo',f:[['s','Remuneração-base (R$)','num',5988],['k','Situação (Anexo V, Lei 13.954/2019)','sel','a',[['a','a) Movimentação com desligamento da OM (2×)'],['b','b) Comissão de mais de 3 até 12 meses, sem desligamento (2× ida + 1× volta)'],['c','c) Comissão de mais de 15 dias até 3 meses, sem desligamento (1× ida + 1× volta)'],['d','d) Localidade Especial A, com desligamento (4×)'],['f','f) Transferência para a inatividade (8× soldo do último posto)']]],['p','Possui dependente?','sel','S',[['S','Sim'],['N','Não (metade)']]]],
+ rule:['Base legal: MP 2.215-10/2001, art. 3º, XI – direito pecuniário pago adiantadamente, para locomoção e instalação (exceto transporte) nas movimentações com mudança de sede e na transferência para a inatividade.','Valores pelo Anexo V da Lei 13.954/2019, que substituiu a Tabela I do Anexo IV da MP: com dependente, a) 2×, b) 2× na ida e 1× na volta, c) 1× na ida e 1× na volta, d) 4× a remuneração.','Sem dependente (situações a a d): metade dos valores acima.','Inatividade (f): 8× a remuneração com base no soldo do último posto do círculo (praças: soldo de Suboficial), com ou sem dependente – informe esse soldo como base.','Cônjuges militares movimentados para a mesma sede: ajuda de custo devida a apenas um (maior remuneração); o outro é considerado dependente (Decreto 4.307/2002).','Em movimentação com mudança de sede e desligamento de OM não cabe pagamento de diárias.'],
+ calc(r){const M2={a:[2,0],b:[2,1],c:[1,1],d:[4,0],f:[8,0]}[r.k],fac=(r.k==='f'||r.p==='S')?1:.5,i=r.s*M2[0]*fac,v=r.s*M2[1]*fac;return{o:[['Multiplicador (ida)',M2[0]*fac+'×'],['Multiplicador (volta)',M2[1]*fac+'×'],['Na ida / movimentação',clR(i)],['Na volta',clR(v)]],t:i+v,u:'$'}}}
+};
+
+const CLS={};let clcur='rep';
+for(const k in CLM)CLS[k]=[Object.fromEntries(CLM[k].f.map(x=>[x[0],x[3]]))];
+const cltot=k=>CLS[k].reduce((a,r)=>a+((CLM[k].calc(r)||{}).t||0),0);
+function clKpis(){const a=cltot('rep'),b=cltot('dme'),c=cltot('aux'),d=cltot('loc'),e=cltot('dia'),g=cltot('ajc');
+ return [['GRAT REP',clR(a)],['DME (dias)',b],['Aux. Alimentação',clR(c)],['GRAT LOC ESP',clR(d)],['Diárias',clR(e)],['Ajuda de custo',clR(g)]].map(x=>`<div class="clk"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')+`<div class="clk cg"><small>Total em R$ (sem DME)</small><b>${clR(a+c+d+e+g)}</b></div>`}
+function clOutHTML(k,i){const r=CLM[k].calc(CLS[k][i]);if(!r)return['<span>Informe datas válidas (fim ≥ início)</span>','—'];return[r.o.map(x=>`<span>${x[0]}: <b>${x[1]}</b></span>`).join(''),r.u==='d'?r.t+' DME':clR(r.t)]}
+function clOut(k,i){const[o,t]=clOutHTML(k,i),a=$('#clo-'+k+'-'+i),b=$('#clt-'+k+'-'+i);if(a)a.innerHTML=o;if(b)b.textContent=t}
+function clUp(i,f,v){CLS[clcur][i][f]=CLM[clcur].f.find(x=>x[0]===f)[2]==='num'?parseFloat(v)||0:v;clOut(clcur,i);const kp=$('#clkp');if(kp)kp.innerHTML=clKpis()}
+function clAdd(){CLS[clcur].push({...CLS[clcur][CLS[clcur].length-1]});render(true)}
+function clRm(i){if(CLS[clcur].length>1){CLS[clcur].splice(i,1);render(true)}}
+const clView=()=>{const m=CLM[clcur],th=m.f.map(x=>`<th>${x[1]}</th>`).join('')+'<th>Cálculo</th><th>Total</th><th></th>',
+ rows=CLS[clcur].map((r,i)=>{const[o,t]=clOutHTML(clcur,i);return '<tr>'+m.f.map(x=>`<td>${x[2]==='sel'?`<select onchange="clUp(${i},'${x[0]}',this.value)">${x[4].map(q=>`<option value="${q[0]}" ${r[x[0]]===q[0]?'selected':''}>${q[1]}</option>`).join('')}</select>`:`<input type="${x[2]==='dt'?'datetime-local':x[2]==='d'?'date':'number'}" ${x[2]==='num'?'step="0.01" min="0"':''} value="${r[x[0]]}" oninput="clUp(${i},'${x[0]}',this.value)">`}</td>`).join('')+`<td><div class="clo" id="clo-${clcur}-${i}">${o}</div></td><td class="clt" id="clt-${clcur}-${i}">${t}</td><td><button class="clx" title="Remover" onclick="clRm(${i})">✕</button></td></tr>`}).join('');
+ return `<div class="cl"><div style="max-width:1100px;margin:0 auto"><h1>Dashboard de Cálculos de Remuneração</h1><p class="clsub">GRAT REP · DME · Auxílio-Alimentação · GRAT LOC ESP (A e B) · Diárias · Ajuda de Custo — regras conforme SGM-302 e planilhas fornecidas</p>
+<div class="clkp" id="clkp">${clKpis()}</div><div class="cltabs">${Object.keys(CLM).map(k=>`<button class="${k===clcur?'on':''}" onclick="clcur='${k}';render(true)">${CLM[k].n}</button>`).join('')}</div>
+<div class="clp"><div class="clrule"><b>Regras de cálculo</b><ul>${m.rule.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="clsc"><table><tr>${th}</tr>${rows}</table></div><button class="cladd" onclick="clAdd()">+ Adicionar linha</button></div>
+<p class="cln">Ferramenta de apoio ao cálculo; confira sempre com as normas vigentes e a Ordem de Serviço antes de implantar no SISPAG2. Os valores digitados aqui não são salvos.</p></div></div>`};
+/* ---------- Shell ---------- */
+const V={cad:cadView,lista:listView,rel:relView,disp:dispView,fer:ferView,sp:spView,calc:clView,tmft:tmftView,mis:misView,usr:usrView};
+function liveRefresh(){if(importing||!ready||!me)return;const up=(sel,fn)=>{const el=$(sel);if(el&&!el.contains(document.activeElement)){try{el.innerHTML=fn()}catch(e){}}};
+ if(tab==='mis'){up('#mbar',()=>missBar());up('#mres',()=>misRes())}else if(tab==='lista')up('#res',()=>resHTML());else if(tab==='tmft')up('#tres',()=>tmftRes());else if(tab==='fer')up('#fres',()=>ferRes())}
+function render(force){_mi=null;if(importing)return;const a=$('#app'),ae=document.activeElement;
+ if(!force&&me&&ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&a.contains(ae)){dirty=1;return}
+ if(!ready){a.innerHTML='<p class="c">Carregando…</p>';return}
+ if(!Object.keys(D.users).length){me=null;a.innerHTML=loginView(1);return}
+ if(me){const m=D.users[me.id];if(!m)me=null;else me={id:me.id,...m}}
+ if(!me){a.innerHTML=loginView(0);return}
+ const T=[['lista','Listas / Busca'],['rel','Relatórios'],['disp','Disponibilidade'],['fer','FÉRIAS'],['tmft','TMFT'],['mis','Missões/OP'],['sp','SISPRAZO'],['calc','CÁLCULO']];if(canE())T.unshift(['cad','Cadastro']);if(isA())T.push(['usr','Usuários']);
+ if(!T.some(t=>t[0]===tab))tab=T[0][0];
+ a.innerHTML=`<header><b>Cadastro de Pessoal</b><span>${esc(me.u)} · ${ROLES[me.role]} <button onclick="me=null;render(true)">Sair</button></span></header><nav>${T.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="tab='${t[0]}';if(tab!=='cad')editId=null;render(true)">${t[1]}</button>`).join('')}</nav><main>${V[tab]()}</main>`}
+init();
+</script></body></html>
